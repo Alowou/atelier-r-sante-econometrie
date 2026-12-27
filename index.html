@@ -1307,6 +1307,290 @@ resultat <- </textarea><div class="indice" hidden>nrow(read.csv("savanes.csv")).
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
 <script>const SORTIES = {"c0a": "[1] 5\n[1] 12\n[1] \"Bienvenue dans l'atelier\"", "c1a": "[1] 48\n[1] 5\n[1] 1024\n[1] 3\n[1] 2", "c1b": "[1] 22.7244\n[1] 22.7", "c1c": "[1] 3.14\n[1] 2\n[1] 2.718282\n[1] 8", "c1d": "[1] 22.7244", "c1e": "[1] 12346\n[1] 12345.7\n[1] 12300\n[1] 12345\n[1] 12346\n[1] 12300", "c1f": "[1] 12500\n[1] 12500", "c2a": "[1] 23 45 67 34 81 52\n[1] 24 46 68 35 82 53\n[1] 6\n[1] 50.33333\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]   0  25  50  75 100", "c2b": "[1] \"numeric\"\n[1] \"character\"\n[1] \"logical\"\n[1] Lomé    Kara    Savanes Kara   \nLevels: Kara Lomé Savanes\n[1] \"Kara\"    \"Lomé\"    \"Savanes\"", "c2c": "[1] 45\n[1] 23 67\n[1] 45 67 34 81 52\n[1] FALSE FALSE  TRUE FALSE  TRUE  TRUE\n[1] 67 81 52\n[1] 3\n[1] 0.5\n[1] FALSE  TRUE FALSE  TRUE FALSE  TRUE\n[1]  TRUE FALSE FALSE FALSE  TRUE FALSE", "c2d": "[1] NA\n[1] 13.2\n[1] FALSE  TRUE FALSE FALSE  TRUE\n[1] 2", "c2e": "Warning in eval(ei, envir) : NAs introduced by coercion\n[1] 2500 4000   NA   NA\nWarning in eval(ei, envir) : NAs introduced by coercion\n[1] 2500 4000   NA 1500\n[1] 1 3 2\n[1] 12  8 15", "c2f": "[1] 0 0 1 2 3 5 7\n[1] 7 5 3 2 1 0 0\n[1] 2 5\n[1] 7\n[1]  3  3  8  9  9 11 18\n[1] 0 7\nconsult\n0 1 2 3 5 7 \n2 1 1 1 1 1 ", "c2g": "[1] \"lomé\" \"lome\" \"lome\" \"kara\" \"kara\"\n\nkara lome lomé \n   2    2    1 \nnettoye\nkara lome \n   2    3 \n[1] \"Patient 1\" \"Patient 2\" \"Patient 3\"\n[1] \"ID_1\" \"ID_2\" \"ID_3\"\n[1] \"TGO\"\n[1] FALSE FALSE FALSE  TRUE  TRUE", "c2h": "$id\n[1] 104\n\n$diagnostics\n[1] \"paludisme\" \"anémie\"   \n\n$tension\n[1] 13.2  8.1\n\n[1] \"paludisme\" \"anémie\"   \n[1] 13.2\n[1] 3\n[1] \"id\"          \"diagnostics\" \"tension\"    ", "c2i": "[1] 18 28 38 48 58 68 78\n[1] 0.00 0.25 0.50 0.75 1.00\n[1] 1 2 3 4\n[1] \"Kara\" \"Kara\" \"Kara\"\n[1] \"F\" \"H\" \"F\" \"H\" \"F\" \"H\"\n[1] \"F\" \"F\" \"H\" \"H\"", "c3a": "  id  sexe age\n1  1 Femme  29\n2  2 Homme  61\n3  3 Femme  44\n4  4 Femme  70\n[1] 29 61 44 70\n[1] 51", "c3setup": "", "c3b": "[1] 500  11\n[1] 500\n [1] \"id\"            \"age\"           \"sexe\"          \"region\"       \n [5] \"milieu\"        \"assure\"        \"consultations\" \"depense\"      \n [9] \"imc\"           \"renonce\"       \"date_consult\" \n  id age  sexe   region milieu assure consultations depense  imc renonce\n1  1  30 Homme     Lomé Urbain    Non             7   18824 32.7       0\n2  2  45 Femme Maritime  Rural    Non             2    2369 22.5       1\n3  3  34 Femme     Lomé  Rural    Oui             2    6109 29.2       0\n4  4  65 Femme     Lomé  Rural    Non             3   30777 23.6       1\n5  5  38 Femme     Lomé Urbain    Non             1   10974 35.3       0\n6  6  39 Homme  Savanes Urbain    Oui             1   22336 19.4       0\n  date_consult\n1   2026-04-22\n2   2026-08-24\n3   2026-03-03\n4   2026-07-22\n5   2026-03-15\n6   2026-12-22\n     id age  sexe region milieu assure consultations depense  imc renonce\n498 498  76 Femme   Lomé  Rural    Non             4   16235   NA       0\n499 499  49 Femme   Lomé Urbain    Non             2    2817 20.5       0\n500 500  52 Femme   Lomé Urbain    Non             0       0 26.7       0\n    date_consult\n498   2026-06-22\n499   2026-07-12\n500   2026-11-04", "c3c": "'data.frame':\t500 obs. of  11 variables:\n $ id           : int  1 2 3 4 5 6 7 8 9 10 ...\n $ age          : num  30 45 34 65 38 39 70 44 83 79 ...\n $ sexe         : chr  \"Homme\" \"Femme\" \"Femme\" \"Femme\" ...\n $ region       : chr  \"Lomé\" \"Maritime\" \"Lomé\" \"Lomé\" ...\n $ milieu       : chr  \"Urbain\" \"Rural\" \"Rural\" \"Rural\" ...\n $ assure       : chr  \"Non\" \"Non\" \"Oui\" \"Non\" ...\n $ consultations: int  7 2 2 3 1 1 1 0 1 2 ...\n $ depense      : num  18824 2369 6109 30777 10974 ...\n $ imc          : num  32.7 22.5 29.2 23.6 35.3 19.4 30.8 24.7 NA 26.4 ...\n $ renonce      : int  0 1 0 1 0 0 1 0 0 0 ...\n $ date_consult : Date, format: \"2026-04-22\" \"2026-08-24\" ...\n       id             age            sexe              region         \n Min.   :  1.0   Min.   :18.00   Length:500         Length:500        \n 1st Qu.:125.8   1st Qu.:35.00   Class :character   Class :character  \n Median :250.5   Median :51.00   Mode  :character   Mode  :character  \n Mean   :250.5   Mean   :51.14                                        \n 3rd Qu.:375.2   3rd Qu.:67.00                                        \n Max.   :500.0   Max.   :85.00                                        \n                                                                      \n    milieu             assure          consultations      depense      \n Length:500         Length:500         Min.   :0.000   Min.   :     0  \n Class :character   Class :character   1st Qu.:1.000   1st Qu.:  3334  \n Mode  :character   Mode  :character   Median :2.000   Median :  8304  \n                                       Mean   :1.976   Mean   : 10386  \n                                       3rd Qu.:3.000   3rd Qu.: 14433  \n                                       Max.   :7.000   Max.   :108654  \n                                                                       \n      imc           renonce       date_consult       \n Min.   : 8.40   Min.   :0.000   Min.   :2026-01-02  \n 1st Qu.:21.20   1st Qu.:0.000   1st Qu.:2026-03-26  \n Median :24.10   Median :0.000   Median :2026-06-21  \n Mean   :24.09   Mean   :0.274   Mean   :2026-06-24  \n 3rd Qu.:26.90   3rd Qu.:1.000   3rd Qu.:2026-09-27  \n Max.   :38.00   Max.   :1.000   Max.   :2026-12-30  \n NA's   :15                                          ", "c3d": "\nCentrale     Kara     Lomé Maritime Plateaux  Savanes \n      59       55      151       99       92       44 \n[1] \"Urbain\" \"Rural\" \n[1] 18 85\n[1] 8303.5\n     25%      50%      75%      90% \n 3333.75  8303.50 14432.75 21868.10 ", "c3e": "  agegp     alcgp    tobgp ncases ncontrols\n1 25-34 0-39g/day 0-9g/day      0        40\n2 25-34 0-39g/day    10-19      0        10\n3 25-34 0-39g/day    20-29      0         6\n4 25-34 0-39g/day      30+      0         5\n5 25-34     40-79 0-9g/day      0        27\n6 25-34     40-79    10-19      0         7\n'data.frame':\t88 obs. of  5 variables:\n $ agegp    : Ord.factor w/ 6 levels \"25-34\"<\"35-44\"<..: 1 1 1 1 1 1 1 1 1 1 ...\n $ alcgp    : Ord.factor w/ 4 levels \"0-39g/day\"<\"40-79\"<..: 1 1 1 1 2 2 2 2 3 3 ...\n $ tobgp    : Ord.factor w/ 4 levels \"0-9g/day\"<\"10-19\"<..: 1 2 3 4 1 2 3 4 1 2 ...\n $ ncases   : num  0 0 0 0 0 0 0 0 0 0 ...\n $ ncontrols: num  40 10 6 5 27 7 4 7 2 1 ...\n[1] 200\n[1] 775\n\n25-34 35-44 45-54 55-64 65-74   75+ \n   15    15    16    16    15    11 ", "c3f": "[1] 34\n  id age  sexe region milieu assure consultations depense  imc renonce\n3  3  34 Femme   Lomé  Rural    Oui             2    6109 29.2       0\n  date_consult\n3   2026-03-03\n[1] 30 45 34 65\n[1] 30 45 34 65\n[1] \"data.frame\"\n[1] \"numeric\"", "c3g": "           id           age          sexe        region        milieu \n            0             0             0             0             0 \n       assure consultations       depense           imc       renonce \n            0             0             0            15             0 \n date_consult \n            0 \n[1] 485\n[1] 97\n           id           age          sexe        region        milieu \n    \"integer\"     \"numeric\"   \"character\"   \"character\"   \"character\" \n       assure consultations       depense           imc       renonce \n  \"character\"     \"integer\"     \"numeric\"     \"numeric\"     \"integer\" \n date_consult \n       \"Date\" ", "c3h": "  id age\n1  1  34\n2  2  51\n3  3  28\n4  4  66\n  id age assure\n1  1  34    Oui\n2  2  51    Non\n3  3  28    Non\n4  4  66    Oui\n[1] 4 3", "c4a": "  id age  sexe   region milieu assure consultations depense  imc renonce\n1  1  30 Homme     Lomé Urbain    Non             7   18824 32.7       0\n2  2  45 Femme Maritime  Rural    Non             2    2369 22.5       1\n3  3  34 Femme     Lomé  Rural    Oui             2    6109 29.2       0\n  date_consult\n1   2026-04-22\n2   2026-08-24\n3   2026-03-03\n  age   region\n1  30     Lomé\n2  45 Maritime\n3  34     Lomé\n  id depense\n1  1   18824\n2  2    2369\n3  3    6109\n4  4   30777\n5  5   10974\n6  6   22336", "c4b": "[1] 145\n[1] 31\n\n   Kara Savanes \n     55      44 ", "c4c": "   id age   region depense\n3   3  34     Lomé    6109\n11 11  70 Maritime   27172\n12 12  57 Centrale   12269\n21 21  23 Plateaux   34514\n23 23  38     Lomé    5613\n37 37  53     Lomé   12700\n[1] 76", "c4d": "     id   region depense\n374 374 Plateaux  108654\n335 335     Lomé   54723\n164 164 Maritime   51050\n438 438 Plateaux   44752\n311 311     Lomé   44098\n      region age\n487 Centrale  18\n376 Centrale  21\n267 Centrale  25\n13  Centrale  27\n194 Centrale  29\n427 Centrale  29", "c4e": "[1] \"id\"      \"age\"     \"sexe\"    \"depense\"\n[1] \"id\"           \"age\"          \"sexe\"         \"depense_fcfa\"\n[1] \"id\"           \"age\"          \"depense_fcfa\"", "c4f": "[1] FALSE FALSE  TRUE FALSE FALSE FALSE\n[1] FALSE FALSE  TRUE FALSE FALSE  TRUE\n  id age\n2  2  45\n3  2  45\n5  4  61\n6  4  16\n  id age\n1  1  30\n2  2  45\n4  3  52\n5  4  61\n6  4  16", "c4g": "[1]  49 485 321 153  74\n     id age   region\n49   49  77     Lomé\n485 485  85     Lomé\n321 321  35 Plateaux\n153 153  49 Maritime\n74   74  38 Centrale", "c4h": "   id age  sexe   region\n9   9  83 Homme     Kara\n24 24  84 Homme  Savanes\n39 39  84 Homme Plateaux\n44 44  81 Homme  Savanes\n54 54  82 Homme Maritime\n61 61  83 Homme Maritime\n   id age  sexe region milieu assure consultations depense renonce\n9   9  83 Homme   Kara  Rural    Oui             1   35990       0\n10 10  79 Homme   Kara Urbain    Non             2   12525       0\n15 15  36 Homme   Kara Urbain    Non             1   13565       0", "c5a": "  depense consultations cout_consult\n1   18824             7     2689.143\n2    2369             2     1184.500\n3    6109             2     3054.500\n4   30777             3    10259.000\n5   10974             1    10974.000\n6   22336             1    22336.000", "c5b": "\n 60 ans et plus Moins de 60 ans \n            169             331 \n\n   0    1 <NA> \n 438   47   15 ", "c5c": "\n     18-39      40-59 60 et plus \n       162        169        169 \n\nMaigreur   Normal Surpoids  Obésité     <NA> \n      51      235      152       47       15 ", "c5d": "\n    Lomé Maritime Plateaux Centrale     Kara  Savanes \n     151       99       92       59       55       44 ", "c5e": "[1] 5299.6\n[1] 2166.667\n   sexe montant\n1 Homme    2500\n2 Femme      NA\n3 Femme    4000\n4 Homme       0\n5 Femme      NA", "c5f": "\n          Assuré            Autre Rural non assuré \n             146              155              199 ", "c5g": "          \n           Centre Nord Sud\n  Lomé          0    0 151\n  Maritime      0    0  99\n  Plateaux     92    0   0\n  Centrale     59    0   0\n  Kara          0   55   0\n  Savanes       0   44   0", "c5h": "   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  0.000   8.112   9.025   7.782   9.577  11.596 \n   moyenne ecart_type \n         0          1 ", "c5i": "  id age depense consultations depense_1000 age_10 gros_consommateur\n1  1  30   18824             7       18.824     30              TRUE\n2  2  45    2369             2        2.369     40             FALSE\n3  3  34    6109             2        6.109     30             FALSE\n4  4  65   30777             3       30.777     60             FALSE\n5  5  38   10974             1       10.974     30             FALSE\n6  6  39   22336             1       22.336     30             FALSE", "c6a": "\nNon Oui \n354 146 \n\n Non  Oui \n70.8 29.2 ", "c6b": "     \n        0   1\n  Non 237 117\n  Oui 126  20\n     \n         0    1\n  Non 66.9 33.1\n  Oui 86.3 13.7\n     \n        0   1 Sum\n  Non 237 117 354\n  Oui 126  20 146\n  Sum 363 137 500", "c6c": "     Lomé  Maritime  Plateaux  Centrale      Kara   Savanes \n 9795.391  9751.707 11734.663  9895.797  9941.655 12235.932 \n Rural Urbain \n 0.274  0.274 \n    region depense\n1     Lomé    7908\n2 Maritime    7899\n3 Plateaux    8595\n4 Centrale    9467\n5     Kara    7863\n6  Savanes   11394\n  assure milieu  depense consultations\n1    Non  Rural  9619.94      2.070352\n2    Oui  Rural  9810.41      1.820513\n3    Non Urbain 10708.63      1.909677\n4    Oui Urbain 12554.68      2.029412", "c6d": "[1] 500  23\n   id   region medecins_10000\n1 173 Centrale            0.6\n2 135 Centrale            0.6\n3 267 Centrale            0.6\n4  26 Centrale            0.6\n5  25 Centrale            0.6\n6 211 Centrale            0.6", "c6e": "    region depense.n depense.moyenne depense.ecart_type\n1     Lomé       151            9795               9518\n2 Maritime        99            9752               9037\n3 Plateaux        92           11735              14273\n4 Centrale        59            9896               7730\n5     Kara        55            9942               9406\n6  Savanes        44           12236               9503", "c6f": "              renonce   0   1\nmilieu assure                \nRural  Non            135  64\n       Oui             66  12\nUrbain Non            102  53\n       Oui             60   8\n        Non  Oui\nRural  32.2 15.4\nUrbain 34.2 11.8", "c6g": "$Non\n     25%      50%      75%      90% \n 3509.25  8226.00 14079.25 21164.60 \n\n$Oui\n     25%      50%      75%      90% \n 3258.50  8331.00 16600.25 23291.00 \n\n        25%  50%      75%     90%\nNon 3509.25 8226 14079.25 21164.6\nOui 3258.50 8331 16600.25 23291.0", "c6h": "  Non   Oui \n0.331 0.137 \n Non \n2.41 \n Non \n19.4 ", "c7g": "pdf \n  2 \n[1] TRUE\n[1] 23157", "c8a": "     \n         0    1\n  Non 66.9 33.1\n  Oui 86.3 13.7\n\n\tPearson's Chi-squared test with Yates' continuity correction\n\ndata:  tab\nX-squared = 18.5, df = 1, p-value = 1.699e-05\n", "c8b": "\n\tWelch Two Sample t-test\n\ndata:  depense by milieu\nt = -1.6918, df = 420.88, p-value = 0.09143\nalternative hypothesis: true difference in means between group Rural and group Urbain is not equal to 0\n95 percent confidence interval:\n -3454.6232   258.6681\nsample estimates:\n mean in group Rural mean in group Urbain \n            9673.574            11271.552 \n", "c8c": "\nCall:\nlm(formula = log(depense) ~ age + sexe + assure + milieu, data = subset(patients, \n    depense > 0))\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.3226 -0.5001  0.0881  0.5427  2.3680 \n\nCoefficients:\n               Estimate Std. Error t value Pr(>|t|)    \n(Intercept)   9.0277456  0.1352185  66.764   <2e-16 ***\nage          -0.0008108  0.0022013  -0.368   0.7128    \nsexeHomme    -0.0015861  0.0831218  -0.019   0.9848    \nassureOui     0.0863356  0.0915865   0.943   0.3464    \nmilieuUrbain  0.1795121  0.0836565   2.146   0.0325 *  \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 0.8567 on 423 degrees of freedom\nMultiple R-squared:  0.01364,\tAdjusted R-squared:  0.004311 \nF-statistic: 1.462 on 4 and 423 DF,  p-value: 0.2128\n\n              2.5 % 97.5 %\n(Intercept)   8.762  9.294\nage          -0.005  0.004\nsexeHomme    -0.165  0.162\nassureOui    -0.094  0.266\nmilieuUrbain  0.015  0.344", "c8d": "\nCall:\nglm(formula = renonce ~ assure + age + milieu, family = binomial, \n    data = patients)\n\nCoefficients:\n               Estimate Std. Error z value Pr(>|z|)    \n(Intercept)  -0.7437402  0.3175275  -2.342   0.0192 *  \nassureOui    -1.1347383  0.2660091  -4.266 1.99e-05 ***\nage           0.0005719  0.0054995   0.104   0.9172    \nmilieuUrbain  0.0192408  0.2058780   0.093   0.9255    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 587.20  on 499  degrees of freedom\nResidual deviance: 565.87  on 496  degrees of freedom\nAIC: 573.87\n\nNumber of Fisher Scoring iterations: 4\n\n               OR 2.5 % 97.5 %\n(Intercept)  0.48  0.26   0.89\nassureOui    0.32  0.19   0.54\nage          1.00  0.99   1.01\nmilieuUrbain 1.02  0.68   1.53", "c8e": "[1] 49.49171 52.79229\nattr(,\"conf.level\")\n[1] 0.95\n[1] 0.2357922 0.3157417\nattr(,\"conf.level\")\n[1] 0.95", "c8f": "[1] 0.2528573\n[1] 0.3810535\n\n\tPearson's product-moment correlation\n\ndata:  patients$age and patients$imc\nt = 0.65251, df = 483, p-value = 0.5144\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.05951751  0.11840189\nsample estimates:\n       cor \n0.02967726 \n", "c8g": "             Df Sum Sq Mean Sq F value Pr(>F)\nregion        5    115   23.07   1.107  0.356\nResiduals   479   9984   20.84               \n15 observations deleted due to missingness\n\n\tKruskal-Wallis rank sum test\n\ndata:  depense by region\nKruskal-Wallis chi-squared = 3.4597, df = 5, p-value = 0.6295\n", "c8h": "    1     2 \n0.328 0.136 ", "c8i": "(Intercept)         age    I(age^2)   sexeHomme \n    24.0823     -0.0089      0.0002      0.0001 \n           (Intercept)              assureOui           milieuUrbain \n                 7.749                 -0.144                  0.138 \nassureOui:milieuUrbain \n                 0.098 ", "c8j": "\nCall:\nglm(formula = renonce ~ assure + age + milieu, family = binomial(link = \"probit\"), \n    data = patients)\n\nCoefficients:\n               Estimate Std. Error z value Pr(>|z|)    \n(Intercept)  -0.4636529  0.1893424  -2.449   0.0143 *  \nassureOui    -0.6553426  0.1470279  -4.457  8.3e-06 ***\nage           0.0004282  0.0032653   0.131   0.8957    \nmilieuUrbain  0.0071312  0.1226231   0.058   0.9536    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 587.20  on 499  degrees of freedom\nResidual deviance: 565.87  on 496  degrees of freedom\nAIC: 573.87\n\nNumber of Fisher Scoring iterations: 4\n\n              logit probit rapport\n(Intercept)  -0.744 -0.464   1.604\nassureOui    -1.135 -0.655   1.732\nage           0.001  0.000   1.336\nmilieuUrbain  0.019  0.007   2.698", "c8k": "         age assureOui\nlogit  1e-04   -0.1935\nprobit 1e-04   -0.1935", "c8l": "                coef et_classique et_robuste\n(Intercept)   0.3233       0.0612     0.0594\nassureOui    -0.1935       0.0432     0.0381\nage           0.0001       0.0010     0.0010\nmilieuUrbain  0.0037       0.0395     0.0395\n[1] 0.1317298 0.3362404", "c8m": "         age assure (Oui)\nMCO    1e-04      -0.1935\nlogit  1e-04      -0.1935\nprobit 1e-04      -0.1935\n AIC_logit AIC_probit \n  573.8742   573.8736 ", "c9a": "[1] 27.4\n[1] 33.8", "c9b": "         n    moyenne ecart_type    mediane \n     500.0       51.1       18.8       51.0 \n         n    moyenne ecart_type    mediane \n     485.0       24.1        4.6       24.1 ", "c9c": "             age consultations depense   imc\nn          500.0         500.0   500.0 485.0\nmoyenne     51.1           2.0 10386.3  24.1\necart_type  18.8           1.4 10276.1   4.6\nmediane     51.0           2.0  8303.5  24.1", "c9d": "Lomé - 151 patients, renoncement 30.5 %\nMaritime - 99 patients, renoncement 28.3 %\nPlateaux - 92 patients, renoncement 26.1 %\nCentrale - 59 patients, renoncement 33.9 %\nKara - 55 patients, renoncement 10.9 %\nSavanes - 44 patients, renoncement 29.5 %", "c9e": "[1] \"obésité\"\n[1] \"inconnu\"", "c9f": "[1] 55\nList of 4\n $ region      : chr \"Kara\"\n $ effectif    : int 55\n $ age_moyen   : num 55.3\n $ taux_renonce: num 0.109", "c9g": "    region effectif age_moyen taux_renonce\n1     Lomé      151      50.4        0.305\n2 Maritime       99      50.5        0.283\n3 Plateaux       92      51.6        0.261\n4 Centrale       59      50.2        0.339\n5     Kara       55      55.3        0.109\n6  Savanes       44      50.2        0.295", "c9h": "[1] 10\n[1] 21589", "c9i": "[1] 5\nProblème avec abc - non-numeric argument to mathematical function \n[1] NA\n[1] 7", "c10a": "[1] \"Date\"\nTime difference of 7 days\n[1] 7\n[1] \"2026-04-13\"\n[1] 20526", "c10b": "[1] \"1958-11-05\" \"1990-02-23\" \"2001-07-30\"\n[1] \"2026-03-14\"\n[1] NA", "c10c": "[1] \"2026-04-22\" \"2026-08-24\" \"2026-03-03\" \"2026-07-22\" \"2026-03-15\"\n[6] \"2026-12-22\"\n\n T1  T2  T3  T4 \n134 124 122 120 \n[1] \"27/12/2026\"\n[1] \"361\"", "c10e": "[1] 68 36 25\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n   1.00   94.75  192.50  189.37  279.25  363.00 \nTime difference of 11.28571 weeks\n[1] \"2027-01-15\" \"2027-02-15\" \"2027-03-15\" \"2027-04-15\" \"2027-05-15\"\n[6] \"2027-06-15\"", "c10f": "\n   Lundi    Mardi Mercredi    Jeudi Vendredi   Samedi Dimanche \n      71       67       67       67       69       87       72 ", "c10g": "Time difference of 143 mins\nTime difference of 2.383333 hours\n[1] \"08:42\"", "c10h": "\n2025-12-29 2026-01-05 2026-01-12 2026-01-19 2026-01-26 2026-02-02 \n         8         12          5         19         11         11 \n[1] 53\n\n2026-01-01 2026-02-01 2026-03-01 2026-04-01 2026-05-01 2026-06-01 2026-07-01 \n        54         42         38         56         40         28         41 \n2026-08-01 2026-09-01 2026-10-01 2026-11-01 2026-12-01 \n        47         34         40         44         36 ", "c11a": "[1] \"51.1 (18.8)\"\n          Non           Oui \n\"51.4 (18.4)\" \"50.5 (19.8)\" \n[1] \"8304 [3334 ; 14433]\"", "c11b": "        \n         Non          Oui        \n  Rural  \"199 (56.2)\" \"78 (53.4)\"\n  Urbain \"155 (43.8)\" \"68 (46.6)\"", "c11c": "  variable                   Non         Oui         p    \n1 age moy. (é.-t.)           51.4 (18.4) 50.5 (19.8) 0.646\n2 sexe n (%)                                         0.793\n3   Femme                    178 (50.3)  76 (52.1)        \n4   Homme                    176 (49.7)  70 (47.9)        \n5 milieu n (%)                                       0.637\n6   Rural                    199 (56.2)  78 (53.4)        \n7   Urbain                   155 (43.8)  68 (46.6)        \n8 consultations moy. (é.-t.) 2.0 (1.5)   1.9 (1.3)   0.536\n9 imc moy. (é.-t.)           24.0 (4.6)  24.4 (4.4)  0.280", "c11d": "[1] \"\\\"variable\\\";\\\"Non\\\";\\\"Oui\\\";\\\"p\\\"\"                            \n[2] \"\\\"age moy. (é.-t.)\\\";\\\"51.4 (18.4)\\\";\\\"50.5 (19.8)\\\";\\\"0.646\\\"\"\n[3] \"\\\"sexe n (%)\\\";\\\"\\\";\\\"\\\";\\\"0.793\\\"\"                            \n[4] \"\\\"  Femme\\\";\\\"178 (50.3)\\\";\\\"76 (52.1)\\\";\\\"\\\"\"                 ", "c11e": "[1] \"51.1 (18.8)\"\n[1] \"8304 [3334 ; 14433]\"", "c11f": "        Non                   Oui                   Ensemble             \nage     \"51.4 (18.4)\"         \"50.5 (19.8)\"         \"51.1 (18.8)\"        \nimc     \"24.0 (4.6)\"          \"24.4 (4.4)\"          \"24.1 (4.6)\"         \ndepense \"8226 [3509 ; 14079]\" \"8331 [3258 ; 16600]\" \"8304 [3334 ; 14433]\"", "c11g": "[1] \"0.234\"  \"0.041\"  \"<0.001\" \"<0.001\"\n[1] \"< 0.001\"", "c12a": "[1] TRUE\n[1] 500  10\n'data.frame':\t500 obs. of  10 variables:\n $ id           : int  1 2 3 4 5 6 7 8 9 10 ...\n $ age          : int  30 45 34 65 38 39 70 44 83 79 ...\n $ sexe         : chr  \"Homme\" \"Femme\" \"Femme\" \"Femme\" ...\n $ region       : chr  \"Lomé\" \"Maritime\" \"Lomé\" \"Lomé\" ...\n $ milieu       : chr  \"Urbain\" \"Rural\" \"Rural\" \"Rural\" ...\n $ assure       : chr  \"Non\" \"Non\" \"Oui\" \"Non\" ...\n $ consultations: int  7 2 2 3 1 1 1 0 1 2 ...\n $ depense      : int  18824 2369 6109 30777 10974 22336 3466 0 35990 12525 ...\n $ imc          : num  32.7 22.5 29.2 23.6 35.3 19.4 30.8 24.7 NA 26.4 ...\n $ renonce      : int  0 1 0 1 0 0 1 0 0 0 ...", "c12b": "[1] \"Enquête ménages, extraction du 12/03/2026\"\n[2] \"Source fictive\"                           \n[3] \"id;age;region;depense\"                    \n[4] \"1;34;Kara;12500\"                          \n[5] \"2;NSP;Lomé;-99\"                           \n[6] \"3;58;Savanes;4000\"                        \n  id age  region depense\n1  1  34    Kara   12500\n2  2  NA    Lomé      NA\n3  3  58 Savanes    4000\n'data.frame':\t3 obs. of  4 variables:\n $ id     : int  1 2 3\n $ age    : int  34 NA 58\n $ region : chr  \"Kara\" \"Lomé\" \"Savanes\"\n $ depense: int  12500 NA 4000", "c12c": "[1] TRUE\n[1] \"Date\"\n[1] \"Lomé\"     \"Maritime\" \"Plateaux\" \"Centrale\" \"Kara\"     \"Savanes\" ", "c12d": "  id  region depense\n1  1    Kara    3500\n2  2 Savanes       0", "c12e": "[1] \"R version 4.5.1 (2025-06-13)\"\n[1] 72 71 91\n[1] 72 71 91"};</script>
-<script src="app.js"></script>
+<script>
+// Atelier R : navigation, éditeurs, moteur webR, exercices
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('atelierR:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('atelierR:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Annexe des solutions, construite à partir des exercices ----------
+const annexe = document.createElement('section');
+annexe.className = 'ch'; annexe.id = 'solutions'; annexe.dataset.titre = 'Solutions';
+let annexeHtml = '<div class="num">Annexe</div><h2>Solutions des exercices</h2><p class="but">À consulter après avoir vraiment cherché. Une erreur suivie d\'une correction s\'oublie moins qu\'une solution lue tout de suite.</p>';
+$$('.ch').forEach(ch => {
+  const ex = ch.querySelectorAll('.ex');
+  if (!ex.length) return;
+  annexeHtml += '<h3>' + esc(ch.dataset.titre) + '</h3>';
+  ex.forEach(e => {
+    annexeHtml += '<div class="bloc"><div class="tete">' + esc(e.querySelector('h4').textContent) + '</div><textarea class="code lecture">' + esc(e.dataset.sol) + '</textarea></div>';
+    if (e.dataset.x) annexeHtml += '<p style="color:var(--muted);margin-top:-6px">' + esc(e.dataset.x) + '</p>';
+  });
+});
+annexe.innerHTML = annexeHtml;
+$('#chapitres').insertBefore(annexe, document.getElementById('references'));
+
+// ---------- Navigation, façon livre en ligne ----------
+const chapitres = $$('.ch');
+const fait = new Set(store.get('fait', []));
+// Numérotation des chapitres (1 à 12) et de leurs sections (1.1, 1.2...)
+chapitres.forEach(c => {
+  const m = /^ch(\d+)$/.exec(c.id);
+  c.dataset.n = m ? m[1] : '';
+  const h2 = c.querySelector('h2');
+  c.dataset.nom = m && h2 ? h2.textContent : c.dataset.titre;
+  if (m && h2) h2.innerHTML = '<span style="margin-right:14px">' + m[1] + '</span>' + esc(h2.textContent);
+  c.querySelectorAll('h3').forEach((h, k) => {
+    h.id = c.id + '-' + (k + 1);
+    if (m) h.innerHTML = '<span style="margin-right:10px">' + m[1] + '.' + (k + 1) + '</span>' + esc(h.textContent);
+  });
+});
+const chapitreDe = id => { const el = id && document.getElementById(id); return el ? (el.classList.contains('ch') ? el : el.closest('.ch')) : null; };
+function dessinerNav(actif) {
+  let html = '';
+  chapitres.forEach(c => {
+    const ex = [...c.querySelectorAll('.ex')];
+    const ok = ex.length && ex.every(e => fait.has(e.dataset.id));
+    html += '<li><a href="#' + c.id + '"' + (c === actif ? ' class="on" aria-current="page"' : '') + '>' + (c.dataset.n ? '<b>' + c.dataset.n + '</b>' : '') + esc(c.dataset.nom) + (ok ? '<span class="f">●</span>' : '') + '</a></li>';
+    c.querySelectorAll('h3').forEach((h, k) => {
+      html += '<li class="sec"><a href="#' + h.id + '">' + (c.dataset.n ? '<b>' + c.dataset.n + '.' + (k + 1) + '</b>' : '') + esc(h.lastChild.textContent) + '</a></li>';
+    });
+  });
+  $('#side').innerHTML = html;
+  const total = $$('#chapitres .ex').length;
+  const n = [...fait].filter(id => document.querySelector('.ex[data-id="' + id + '"]')).length;
+  $('#progTxt').textContent = n + ' exercice' + (n > 1 ? 's' : '') + ' réussi' + (n > 1 ? 's' : '') + ' sur ' + total;
+  $('#progBar').style.width = (100 * n / total) + '%';
+}
+// Livre déroulant : tous les chapitres à la suite, le sommaire suit la lecture
+let courant = chapitres[0];
+function majChapitre(c) {
+  if (!c || c === courant && $('#side').innerHTML) return;
+  courant = c;
+  dessinerNav(c);
+  const k = chapitres.indexOf(c);
+  const p = chapitres[k - 1], s = chapitres[k + 1];
+  $('#prec').style.visibility = p ? 'visible' : 'hidden'; if (p) $('#prec').href = '#' + p.id;
+  $('#suiv').style.visibility = s ? 'visible' : 'hidden'; if (s) $('#suiv').href = '#' + s.id;
+  const on = $('#side a.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function afficher() {
+  const id = location.hash.slice(1);
+  const el = id && document.getElementById(id);
+  if (el) el.scrollIntoView();
+  courant = null; majChapitre(chapitreDe(id) || chapitres[0]);
+}
+// Repère le chapitre en cours de lecture
+addEventListener('scroll', () => {
+  const y = 90;
+  let vu = chapitres[0];
+  for (const c of chapitres) { if (c.getBoundingClientRect().top <= y) vu = c; else break; }
+  majChapitre(vu);
+}, { passive: true });
+// Liens précédent / suivant en bas de chaque chapitre
+chapitres.forEach((c, i) => {
+  const d = document.createElement('div'); d.className = 'suiv';
+  const nomDe = x => (x.dataset.n ? x.dataset.n + ' ' : '') + x.dataset.nom;
+  const prec = chapitres[i - 1], suiv = chapitres[i + 1];
+  d.innerHTML = (prec ? '<button data-va="' + prec.id + '">‹ ' + esc(nomDe(prec)) + '</button>' : '<span></span>') +
+                (suiv ? '<button data-va="' + suiv.id + '">' + esc(nomDe(suiv)) + ' ›</button>' : '');
+  c.appendChild(d);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-va]');
+  if (b) location.hash = b.dataset.va;
+  if (e.target.closest('#side a') && innerWidth <= 700) document.body.classList.remove('ouvert');
+});
+addEventListener('hashchange', afficher);
+// Table des matières en tête de la préface
+$('#tdm').innerHTML = chapitres.filter(c => c.id !== 'accueil').map(c => '<li><a href="#' + c.id + '"><b>' + (c.dataset.n || '') + '</b>' + esc(c.dataset.nom) + '</a></li>').join('');
+// Sommaire masquable, taille du texte, recherche
+$('#bMenu').onclick = () => document.body.classList.toggle(innerWidth <= 700 ? 'ouvert' : 'ferme');
+let taille = store.get('taille', 17);
+const appliquerTaille = () => { document.body.style.fontSize = taille + 'px'; store.set('taille', taille); };
+$('#aMoins').onclick = () => { taille = Math.max(14, taille - 1); appliquerTaille(); };
+$('#aPlus').onclick = () => { taille = Math.min(22, taille + 1); appliquerTaille(); };
+appliquerTaille();
+$('#cherche').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  const box = $('#resultats');
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const trouves = [];
+  chapitres.forEach(c => {
+    let sec = c;
+    c.querySelectorAll('h3, p, li, td').forEach(el => {
+      if (el.tagName === 'H3') sec = el;
+      if (trouves.length < 25 && el.textContent.toLowerCase().includes(q)) {
+        const t = el.textContent, k = t.toLowerCase().indexOf(q);
+        trouves.push('<a href="#' + (sec.id) + '">' + esc((c.dataset.n ? c.dataset.n + ' ' : '') + c.dataset.nom) + ' · ' + esc(t.slice(Math.max(0, k - 50), k + 70)) + '</a>');
+      }
+    });
+  });
+  box.hidden = false;
+  box.innerHTML = '<p><b>' + trouves.length + (trouves.length === 25 ? '+' : '') + ' résultat' + (trouves.length > 1 ? 's' : '') + '</b></p>' + trouves.join('');
+});
+$('#resultats').addEventListener('click', e => { if (e.target.closest('a')) { $('#resultats').hidden = true; $('#cherche').value = ''; } });
+
+// ---------- Éditeurs ----------
+// Si l'éditeur coloré ne se charge pas, un champ de texte simple prend le relais
+const creerEditeur = (ta, opts) => {
+  if (window.CodeMirror) return CodeMirror.fromTextArea(ta, opts);
+  ta.classList.add('simple'); ta.readOnly = !!opts.readOnly; ta.spellcheck = false;
+  ta.rows = Math.min(18, ta.value.split('\n').length + 1);
+  const ed = { getValue: () => ta.value, setValue: v => { ta.value = v; ta.dispatchEvent(new Event('input')); },
+    on: (ev, f) => ta.addEventListener('input', f), getWrapperElement: () => ta, refresh() {} };
+  return ed;
+};
+
+const blocs = [];
+$$('.bloc').forEach(bloc => {
+  const ta = bloc.querySelector('textarea.code');
+  if (!ta) return;
+  const id = bloc.dataset.id;
+  const lecture = ta.classList.contains('lecture');
+  const origine = ta.value;
+  if (id && !lecture) { const sauve = store.get('code:' + id, null); if (sauve !== null) ta.value = sauve; }
+  const cm = creerEditeur(ta, { mode: 'r', lineNumbers: true, viewportMargin: Infinity, readOnly: lecture, indentUnit: 2, lineWrapping: false });
+  const tete = bloc.querySelector('.tete');
+  const btns = document.createElement('div');
+  const ex = bloc.classList.contains('ex');
+  if (!lecture) {
+    btns.innerHTML = ex
+      ? '<button data-a="run">Exécuter</button><button class="go" data-a="verifier">Vérifier</button><button data-a="indice">Indice</button><button data-a="solution">Solution</button><button data-a="reset">Réinitialiser</button>'
+      : '<button class="go" data-a="run">Exécuter</button><button data-a="reset">Réinitialiser</button><button data-a="copier">Copier</button>';
+  } else btns.innerHTML = '<button data-a="copier">Copier</button>';
+  if (tete) tete.appendChild(btns);
+  else { const t = document.createElement('div'); t.className = 'tete'; t.innerHTML = '<span>' + (ex ? 'Ton code' : 'Code') + '</span>'; t.appendChild(btns); bloc.insertBefore(t, cm.getWrapperElement()); }
+  if (ex) {
+    const h = bloc.querySelector('h4');
+    if (fait.has(id)) h.insertAdjacentHTML('beforeend', ' <span class="fait">Réussi</span>');
+  }
+  const sortie = document.createElement('pre'); sortie.className = 'sortie';
+  const verdict = document.createElement('div'); verdict.className = 'verdict';
+  cm.getWrapperElement().after(sortie);
+  sortie.after(verdict);
+  if (!ex && !lecture) {
+    if (bloc.dataset.plot) sortie.innerHTML = '<span class="info">Clique sur « Exécuter » pour afficher le graphique.</span>';
+    else if (SORTIES[id]) sortie.innerHTML = '<span class="info">Résultat obtenu avec le code d\'origine.</span>\n' + esc(SORTIES[id]);
+  }
+  cm.on('change', () => { if (id && !lecture) store.set('code:' + id, cm.getValue()); });
+  const b = { bloc, cm, id, origine, sortie, verdict, ex };
+  blocs.push(b);
+  btns.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a) action(b, a, e.target.closest('button')); });
+});
+
+// ---------- Moteur R ----------
+let webR = null, Shelter = null, pret = false;
+const etat = (txt, cls) => { $('#etatTxt').textContent = txt; $('#etat').className = 'etat ' + (cls || ''); };
+async function demarrer() {
+  try {
+    const mod = await import('https://cdn.jsdelivr.net/npm/webr@0.5.9/dist/webr.mjs');
+    webR = new mod.WebR({ baseUrl: 'https://cdn.jsdelivr.net/npm/webr@0.5.9/dist/', channelType: mod.ChannelType.PostMessage });
+    await webR.init();
+    Shelter = await new webR.Shelter();
+    const setup = blocs.find(x => x.id === 'c3setup');
+    await webR.evalRVoid(setup.origine);
+    await webR.evalRVoid(`.verifier <- function(sol) {
+      if (!exists("resultat", envir = globalenv(), inherits = FALSE)) return("absent")
+      a <- get("resultat", envir = globalenv())
+      e2 <- new.env(parent = globalenv())
+      eval(parse(text = sol), envir = e2)
+      b <- e2$resultat
+      if (isTRUE(all.equal(a, b, check.attributes = FALSE))) return("ok")
+      taille <- function(z) if (is.data.frame(z)) nrow(z) else length(z)
+      num <- function(z) is.numeric(z) || is.logical(z)
+      if (!(num(a) && num(b)) && class(a)[1] != class(b)[1]) return(paste("type", class(a)[1], class(b)[1], sep = "|"))
+      if (taille(a) != taille(b)) return(paste("longueur", taille(a), taille(b), sep = "|"))
+      if (is.atomic(a) && is.atomic(b) && isTRUE(all.equal(sort(as.vector(a)), sort(as.vector(b))))) return("ordre")
+      if (is.numeric(a) && is.numeric(b) && length(a) == 1 && abs(a - b) <= 0.005 * max(abs(b), 1e-9)) return("arrondi")
+      "valeurs"
+    }`);
+    pret = true;
+    etat('R est prêt', 'pret');
+  } catch (err) {
+    console.log('webR', err);
+    etat('R indisponible', 'ko');
+  }
+}
+const minuteur = setTimeout(() => { if (!pret) etat('Chargement de R plus long que prévu…'); }, 25000);
+
+async function executer(code, sortie) {
+  sortie.innerHTML = '<span class="info">Exécution…</span>';
+  try {
+    const r = await Shelter.captureR(code, { withAutoprint: true, captureStreams: true, captureConditions: false, captureGraphics: { width: 760, height: 480 } });
+    let html = r.output.map(o => o.type === 'stderr' ? '<span class="err">' + esc(o.data) + '</span>' : esc(o.data)).join('\n');
+    sortie.innerHTML = html;
+    r.images.forEach(img => {
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0); sortie.appendChild(c);
+    });
+    if (!html && !r.images.length) sortie.innerHTML = '<span class="info">Code exécuté, sans affichage. Tape le nom d\'un objet pour voir son contenu.</span>';
+    Shelter.purge();
+    return true;
+  } catch (err) {
+    sortie.innerHTML = '<span class="err">Erreur. ' + esc(String(err.message || err).replace(/^Error:\s*/, '')) + '</span>';
+    return false;
+  }
+}
+
+async function action(b, a, btn) {
+  if (a === 'reset') { b.cm.setValue(b.origine); b.verdict.textContent = ''; b.verdict.className = 'verdict'; return; }
+  if (a === 'copier') { try { await navigator.clipboard.writeText(b.cm.getValue()); btn.textContent = 'Copié'; setTimeout(() => btn.textContent = 'Copier', 1500); } catch (e) {} return; }
+  if (a === 'indice') { b.verdict.className = 'verdict'; b.verdict.textContent = 'Indice. ' + b.bloc.querySelector('.indice').textContent; return; }
+  if (a === 'solution') {
+    b.verdict.className = 'verdict';
+    b.verdict.innerHTML = 'Une solution possible<pre class="sortie" style="display:block;border:1px solid var(--line);border-radius:4px;margin-top:6px">' + esc(b.bloc.dataset.sol) + '</pre>' + (b.bloc.dataset.x ? '<p class="expl2">' + esc(b.bloc.dataset.x) + '</p>' : '') + '<button data-a="inserer">Copier dans l\'éditeur</button>';
+    b.verdict.querySelector('button').onclick = () => b.cm.setValue(b.bloc.dataset.sol);
+    return;
+  }
+  if (!pret) { b.sortie.innerHTML = '<span class="info">R n\'est pas encore chargé. Patiente quelques secondes puis réessaie.</span>'; return; }
+  if (a === 'run') { await executer(b.cm.getValue(), b.sortie); return; }
+  if (a === 'verifier') {
+    await webR.evalRVoid('if (exists("resultat", envir = globalenv(), inherits = FALSE)) rm("resultat", envir = globalenv())');
+    const ok = await executer(b.cm.getValue(), b.sortie);
+    if (!ok) { b.verdict.className = 'verdict no'; b.verdict.textContent = 'Ton code produit une erreur. Lis le message ci-dessus, il indique souvent la ligne en cause.'; return; }
+    let v;
+    try { v = await webR.evalRString('.verifier(' + JSON.stringify(b.bloc.dataset.sol) + ')'); } catch (e) { v = 'valeurs'; }
+    const [code, obtenu, attendu] = v.split('|');
+    const msg = {
+      ok: 'Bravo, c\'est juste. ' + (b.bloc.dataset.x || ''),
+      absent: 'Ton code tourne, mais l\'objet resultat n\'existe pas. Termine par resultat <- … pour ranger ta réponse.',
+      type: 'Pas encore. Ton resultat est de type ' + obtenu + ', la réponse attendue est de type ' + attendu + '. Vérifie la fonction utilisée en dernier.',
+      longueur: 'Pas encore. Ton resultat contient ' + obtenu + ' élément(s) ou ligne(s), il en faut ' + attendu + '. Regarde tes filtres et tes conditions.',
+      ordre: 'Les bonnes valeurs sont là, mais pas dans le bon ordre. Relis l\'énoncé sur le tri.',
+      arrondi: 'Tu y es presque. La valeur est proche mais pas identique. Vérifie l\'arrondi ou les valeurs manquantes.',
+      valeurs: 'Pas encore. La forme est bonne, mais les valeurs diffèrent. Relis l\'énoncé ou demande un indice.'
+    }[code] || 'Pas encore.';
+    b.verdict.className = 'verdict ' + (code === 'ok' ? 'ok' : 'no');
+    b.verdict.textContent = msg;
+    if (code === 'ok' && !fait.has(b.id)) {
+      fait.add(b.id); store.set('fait', [...fait]);
+      b.bloc.querySelector('h4').insertAdjacentHTML('beforeend', ' <span class="fait">Réussi</span>');
+      dessinerNav(courant || chapitres[0]);
+    }
+  }
+}
+
+afficher();
+demarrer().finally(() => clearTimeout(minuteur));
+}
+// ---------- Quiz ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qcm .rep button');
+  if (!b) return;
+  const q = b.closest('.qcm');
+  q.querySelectorAll('.rep button').forEach(x => x.classList.remove('bon', 'mauvais'));
+  b.classList.add(b.dataset.r === q.dataset.ok ? 'bon' : 'mauvais');
+  const ex = q.querySelector('.expl');
+  ex.hidden = false;
+  ex.textContent = (b.dataset.r === q.dataset.ok ? 'Exact. ' : 'Pas tout à fait. ') + ex.dataset.t;
+});
+document.querySelectorAll('.qcm .expl').forEach(p => p.dataset.t = p.textContent);
+
+</script>
 </body>
 </html>
