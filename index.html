@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier R pour les données de santé</title>
+<meta name="claude:search" content="Atelier en ligne et gratuit pour apprendre le langage R en français, chapitre par chapitre, sur une base fictive de données de santé. On lit une explication, on modifie le code dans la page, on l'exécute et on vérifie ses exercices. Ressemble à un livre web interactif ou à un cours d'initiation à R avec console intégrée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+.outils input::placeholder{color:#d6e6fa}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1d21);--side:light-dark(#fafafa,#232429);--ink:light-dark(#333,#e4e4e7);--muted:light-dark(#6b6b6b,#a1a1aa);--lien:light-dark(#1d5aa0,#7ab3ff);--code:light-dark(#f7f7f7,#2a2b31);--line:light-dark(#e5e5e5,#3a3b42);--panel:var(--bg);--soft:light-dark(#f1f3f6,#2a2b31);--acc:#2a6fc0;--acc2:light-dark(#1d5aa0,#7ab3ff);--ok:light-dark(#1b7f4b,#5fd39a);--band:#13235b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;color:var(--ink)}
+code,pre,.CodeMirror{font-family:"Source Code Pro",Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--lien)}
+button{font:500 14px "Source Sans 3",Arial,sans-serif;min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lien);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:300px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;z-index:20;transition:transform .2s}
+.side .tl{display:block;padding:16px 20px;font-size:18px;font-weight:700;color:#fff;background:#111;text-decoration:none;border-bottom:3px solid #f5c02e}
+.side ul{list-style:none;margin:0;padding:8px 0 30px}
+.side li a{display:block;padding:6px 20px;color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.4}
+.side li a:hover{background:light-dark(#f0f0f0,#2c2d33)}
+.side li.sec a{padding-left:42px;color:var(--muted);font-size:15px}
+.side li a.on{color:var(--lien)}
+.side li a b{font-weight:700;margin-right:6px}
+.side .f{color:var(--ok);margin-left:6px;font-size:12px}
+.side .prog{padding:0 20px 24px;color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--ok);width:0}
+.page{margin-left:300px;transition:margin .2s}
+body.ferme .side{transform:translateX(-100%)}body.ferme .page{margin-left:0}
+.outils{position:sticky;top:0;z-index:10;background:#111;color:#fff;border-bottom:3px solid #f5c02e;box-shadow:0 1px 6px #0002;display:flex;align-items:center;gap:6px;padding:8px 16px;flex-wrap:wrap}
+.outils button{border:0;background:none;min-height:40px;min-width:40px;color:#e8f1fc;font-size:17px}
+.outils button:hover{color:#fff}
+.outils .marque{font-weight:700;font-size:18px;color:#fff;margin:0 10px 0 4px;white-space:nowrap}.outils .marque i{color:#7cc4ff;font-style:normal}.outils .marque em{color:#f5c02e;font-style:normal}
+.outils .logo{width:40px;height:40px;border-radius:50%;background:#fff;flex:none}
+.outils .apak{color:#d6e6fa;font-size:15px;font-weight:600;padding-left:12px;margin-right:12px;border-left:1px solid #ffffff66;white-space:nowrap}
+.outils input{font:16px "Source Sans 3",sans-serif;padding:6px 10px;border:1px solid #ffffff55;border-radius:4px;background:#ffffff1f;color:#fff;width:220px}
+.etat{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#e8f1fc}
+.etat i{width:9px;height:9px;border-radius:50%;background:#f0a020;display:inline-block}
+.etat.pret i{background:#5fe39a}.etat.ko i{background:#ff9a8a}
+.fleche{position:fixed;top:50%;transform:translateY(-50%);font-size:44px;color:light-dark(#bbb,#666);text-decoration:none;padding:10px 14px;z-index:5}
+.fleche:hover{color:var(--ink)}#prec{left:310px}#suiv{right:14px}
+body.ferme #prec{left:10px}
+.resultats{max-width:780px;margin:0 auto;padding:0 20px}
+.resultats a{display:block;padding:6px 0}
+@media(max-width:1100px){.side{width:250px}.page{margin-left:250px}#prec{left:258px}}
+@media(max-width:700px){.side{transform:translateX(-100%)}.page{margin-left:0}body.ouvert .side{transform:none;box-shadow:0 0 30px #0003}#prec{left:4px}.fleche{display:none}}
+</style>
+<aside class="side" id="toc" aria-label="Sommaire"><a class="tl" href="#accueil"><span style="color:#f5c02e">Atelier</span> R santé<span style="display:block;font-size:13px;font-weight:600;color:#bcd6f5;margin-top:2px">Apak Science</span></a><ul id="side"></ul><div class="prog"><span id="progTxt"></span><div class="bar"><span id="progBar"></span></div></div><div style="border-top:1px solid var(--line);padding:14px 20px;color:var(--ink);font-size:15px">Amèvi Patrice Alowou</div></aside>
+<div class="page">
+<div class="outils">
+ <button id="bMenu" title="Afficher ou masquer le sommaire" aria-label="Sommaire"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg><span style="font-size:15px;margin-left:8px">Sommaire</span></button>
+ <span class="marque"><em>Atelier</em> <i>R</i> Santé</span><span class="apak">Apak Science</span>
+ <input id="cherche" type="search" placeholder="Rechercher dans le livre" aria-label="Rechercher">
+ <button id="aMoins" title="Réduire le texte">A−</button><button id="aPlus" title="Agrandir le texte" style="font-size:20px">A+</button>
+ <span class="etat" id="etat"><i></i><span id="etatTxt">Chargement de R…</span></span>
+</div>
+<div class="resultats" id="resultats" hidden></div>
+
+<style>
+.tdm{padding-left:0;list-style:none;font-size:18px}.tdm li{padding:6px 0;border-bottom:1px solid var(--line)}.tdm a{text-decoration:none}.tdm b{display:inline-block;min-width:2.2em;color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:40px 28px 80px}
+.ch{display:block;padding-top:10px;margin-bottom:40px}
+.num{display:none}
+h1.livre{font-size:clamp(30px,4.5vw,42px);margin:30px 0 26px}
+.auteurs{font-style:italic;margin:0 0 18px;font-size:18px}
+.ch>h2{font-size:clamp(28px,4vw,36px);margin:20px 0 10px}
+h2.pref{margin-top:50px}
+.but{color:var(--muted);margin:0 0 20px;font-style:italic}
+.ch h3{font-size:24px;margin:40px 0 12px}
+.ch p{margin:12px 0}
+.ch p code,.ch li code,.ch td code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:.9em}
+.note{background:light-dark(#f1f6fd,#1c2433);border-left:4px solid var(--acc);padding:12px 16px;margin:18px 0}
+.note strong{color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.suiv{display:flex;justify-content:space-between;gap:12px;margin-top:50px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.suiv button{min-height:44px;border:0;color:var(--lien);font-size:16px;background:none}
+footer{max-width:820px;margin:0 auto;padding:20px 28px 40px;color:#c62828;font-size:14px;border-top:1px solid var(--line);text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:4px;text-decoration-thickness:1.5px}
+@media(max-width:600px){main{padding:24px 16px 60px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}}
+</style>
+<style>
+.bloc{background:var(--code);border-radius:4px;margin:16px 0;overflow:hidden}
+.bloc .tete{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 4px 14px;font-size:13.5px;color:var(--muted);flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bloc .tete div{display:flex;gap:6px;flex-wrap:wrap}
+.bloc .tete button{min-height:36px;padding:0 12px;font-size:14px}
+.bloc .tete button{color:#fff;border:0;font-weight:600}
+.bloc .tete button[data-a=run]{background:#1b8a4b}
+.bloc .tete button[data-a=verifier]{background:#1d5aa0}
+.bloc .tete button[data-a=indice]{background:#d98a00}
+.bloc .tete button[data-a=solution]{background:#7b3fb0}
+.bloc .tete button[data-a=reset]{background:#c62828}
+.bloc .tete button[data-a=copier]{background:#111}
+.bloc .tete button:hover{filter:brightness(1.12)}
+
+textarea.simple{display:block;width:100%;border:0;padding:10px 14px;font:14.5px/1.5 "Source Code Pro",monospace;background:var(--code);color:var(--ink);resize:vertical}
+.CodeMirror{height:auto;font-size:14.5px;background:var(--code);color:var(--ink)}
+.CodeMirror-scroll{max-height:420px}
+.CodeMirror-gutters{background:var(--code);border-right:0}
+.CodeMirror-cursor{border-left-color:var(--ink)}
+.cm-s-default .cm-keyword{color:light-dark(#a3135a,#ff7ab0)}
+.cm-s-default .cm-string{color:light-dark(#0f7a4a,#6fe0ad)}
+.cm-s-default .cm-number{color:light-dark(#1b4fd8,#8fb0ff)}
+.cm-s-default .cm-comment{color:light-dark(#7a8199,#7d8bb3);font-style:italic}
+.cm-s-default .cm-builtin,.cm-s-default .cm-atom{color:light-dark(#8a4b00,#f2b866)}
+.cm-s-default .cm-operator,.cm-s-default .cm-arg-is{color:light-dark(#a3135a,#ff7ab0)}
+.cm-s-default .cm-variable{color:inherit}
+.sortie{margin:0;padding:12px 14px;border-top:1px solid var(--line);font:13.5px/1.55 "Source Code Pro",monospace;white-space:pre;background:var(--bg);max-height:360px;overflow:auto}
+.sortie:empty{display:none}
+.sortie .err{color:var(--acc)}
+.sortie .info{color:var(--muted);font-family:"Source Sans 3",sans-serif;white-space:normal}
+.sortie canvas{max-width:100%;height:auto;display:block;margin:6px 0;background:#fff;border-radius:6px}
+.ex{border:1px solid light-dark(#b9d3f1,#2c3f5c);background:var(--bg)}
+.ex .enonce{padding:14px 16px 4px}
+.ex .enonce h4{margin:0 0 6px;font:700 17px "Source Sans 3",sans-serif}
+.ex .enonce h4 span{color:var(--acc2)}
+.ex .fait{color:var(--ok);font-weight:700}
+.verdict{padding:10px 16px;border-top:1px solid var(--line);font-size:15px}
+.verdict:empty{display:none}
+.verdict pre{white-space:pre;overflow-x:auto}
+.verdict .expl2{color:var(--muted);margin:6px 0 0}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--acc2)}
+.qcm{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.qcm .q{margin:0 0 10px;font-weight:700}
+.qcm .rep{display:flex;flex-direction:column;gap:8px}
+.qcm .rep button{text-align:left;min-height:44px}
+.qcm .rep button.bon{border-color:var(--ok);color:var(--ok);font-weight:700}
+.qcm .rep button.mauvais{border-color:var(--acc);color:var(--acc)}
+.qcm .expl{margin:10px 0 0;color:var(--muted)}
+</style>
+<main>
+ <div id="chapitres">
+
+<!-- ===== Chapitre 0 ===== -->
+<section class="ch" id="accueil" data-titre="Préface">
+<h1 class="livre">Atelier R pour l'analyse des données de santé</h1>
+<p class="auteurs">Amèvi Patrice Alowou</p>
+<p class="auteurs">2026-12-27</p>
+<h2 class="pref">Table des matières</h2>
+<ol class="tdm" id="tdm"></ol>
+<h2 class="pref">Préface</h2>
+<p>Cet atelier est un livre en ligne pour apprendre R en français, chapitre par chapitre, sur des données de santé. Chaque chapitre explique une notion, la montre sur un exemple, puis la fait pratiquer. Le code s'écrit et s'exécute directement dans la page, sans rien installer.</p>
+<p>Les exemples reposent sur une base fictive de 500 patients au Togo (âge, sexe, région, assurance, consultations, dépenses de santé en FCFA, renoncement aux soins). Elle imite une enquête réelle sans en être une. Elle sert à apprendre, pas à tirer des conclusions.</p>
+<h3>À qui s'adresse l'atelier</h3>
+<p>À toute personne qui veut analyser des données de santé et n'a jamais écrit de code, ou presque. Étudiants en santé publique ou en économie de la santé, chargés d'études, soignants curieux. Un utilisateur de Stata ou d'Excel y retrouvera vite ses repères. Aucun prérequis en programmation n'est demandé, seulement des notions de statistique descriptive.</p>
+
+<h3>Comment utiliser ce livre</h3>
+<p>Les blocs de code sur fond gris se modifient. Le bouton « Exécuter » envoie le code à R, et le résultat s'affiche juste en dessous. « Réinitialiser » remet le code d'origine. Tes modifications restent dans ton navigateur si tu reviens plus tard.</p>
+<p>Tous les blocs partagent la même session R, comme une console ouverte. Un objet créé au chapitre 2 existe encore au chapitre 5, tant que la page n'est pas rechargée.</p>
+<p>Chaque chapitre se termine par un petit quiz et des exercices, reconnaissables à leur bordure bleue. Tu proposes d'abord ton propre code. « Exécuter » le lance sans le juger, pour tâtonner. Quand ta réponse est rangée dans un objet nommé <code>resultat</code>, « Vérifier » la compare à la solution et indique ce qui ne va pas. Un indice et la solution, avec son explication, restent disponibles si tu bloques, et l'annexe rassemble toutes les solutions.</p>
+<div class="bloc" data-id="c0a"><div class="tete">Essaie tout de suite</div><textarea class="code"># Une ligne qui commence par # est un commentaire, R l'ignore
+2 + 3
+sqrt(144)
+"Bienvenue dans l'atelier"</textarea></div>
+<div class="note"><strong>Si R ne se charge pas.</strong> Le premier chargement prend souvent 10 à 30 secondes. Si l'indicateur en haut de page ne passe pas à « R est prêt », les résultats affichés sous chaque bloc ont été calculés à l'avance et restent lisibles.</div>
+<h3>Organisation</h3>
+<p>Les chapitres 1 à 3 posent les bases (R et RStudio, vecteurs, découverte d'une base). Les chapitres 4 à 6 apprennent à préparer et résumer des données. Les chapitres 7 et 8 passent aux graphiques, aux tests et aux régressions. Les chapitres 9 à 12 ouvrent vers un travail autonome, avec les fonctions, les dates, le tableau descriptif d'un article et l'import de ses propres fichiers.</p>
+<h3>Pour aller plus loin</h3>
+<p>Pour prolonger cet atelier en français, <em>Introduction à R et au tidyverse</em>, de Julien Barnier (juba.github.io/tidyverse), est libre et gratuit. La documentation officielle de R se trouve sur r-project.org.</p>
+</section>
+
+<!-- ===== Chapitre 1 ===== -->
+<section class="ch" id="ch1" data-titre="Premiers pas avec R">
+<div class="num">Chapitre 1</div>
+<h2>Premiers pas avec R et RStudio</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Installer R et RStudio, faire des calculs, créer des objets, appeler des fonctions.</p>
+<h3>Installer R et RStudio</h3>
+<p>R est le langage. Il calcule, mais son interface d'origine reste austère. RStudio est un environnement de travail qui s'installe par-dessus et rend R beaucoup plus agréable. On installe donc R en premier, puis RStudio. Les deux sont gratuits et fonctionnent sous Windows, macOS et Linux.</p>
+<p>Pour R, va sur cran.r-project.org, choisis ton système et télécharge la dernière version. Pour RStudio, va sur posit.co, rubrique RStudio Desktop, et télécharge la version gratuite. Lance les deux installateurs en gardant les options proposées.</p>
+<h3>Les quatre zones de RStudio</h3>
+<table class="stack"><thead><tr><th>Zone</th><th>Position</th><th>À quoi elle sert</th></tr></thead><tbody>
+<tr><td>Script</td><td>en haut à gauche</td><td>On y écrit son code et on l'enregistre dans un fichier .R. Ctrl + Entrée exécute la ligne en cours.</td></tr>
+<tr><td>Console</td><td>en bas à gauche</td><td>Le code s'y exécute et les résultats en texte s'y affichent. Ce qu'on tape ici n'est pas enregistré.</td></tr>
+<tr><td>Environnement</td><td>en haut à droite</td><td>La liste des objets créés pendant la session (bases, vecteurs, fonctions).</td></tr>
+<tr><td>Fichiers, graphiques, packages, aide</td><td>en bas à droite</td><td>Les fichiers du projet, les graphiques produits, les packages installés et la documentation.</td></tr>
+</tbody></table>
+<p>Dans cet atelier, chaque bloc de code joue à la fois le rôle du script et de la console. Le résultat apparaît juste en dessous.</p>
+<div class="qcm" data-id="q0a" data-ok="b"><p class="q">Où écris-tu ton code dans RStudio si tu veux le retrouver demain ?</p><div class="rep"><button data-r="a">Dans la console</button><button data-r="b">Dans un script enregistré en .R</button><button data-r="c">Dans la fenêtre Environnement</button></div><p class="expl" hidden>Le script s'enregistre dans un fichier. La console exécute mais ne garde rien d'une session à l'autre.</p></div>
+<div class="qcm" data-id="q0b" data-ok="a"><p class="q">Que faut-il installer en premier ?</p><div class="rep"><button data-r="a">R, puis RStudio</button><button data-r="b">RStudio, puis R</button><button data-r="c">Seulement RStudio, qui contient R</button></div><p class="expl" hidden>RStudio a besoin de R pour fonctionner. Il ne le contient pas.</p></div>
+
+
+<h3>Les opérations de base</h3>
+<p>R calcule comme une calculatrice. Les puissances s'écrivent avec <code>^</code>, la division entière avec <code>%/%</code> et le reste avec <code>%%</code>. Les parenthèses fixent l'ordre des calculs.</p>
+<div class="bloc" data-id="c1a"><div class="tete">Opérations</div><textarea class="code">12 * 4
+(25 - 5) / 4
+2 ^ 10
+17 %/% 5   # division entière
+17 %% 5    # reste de la division</textarea></div>
+<h3>Créer un objet</h3>
+<p>Un calcul affiché puis oublié ne sert pas à grand-chose. La flèche <code>&lt;-</code> range une valeur dans un objet, que l'on rappelle ensuite par son nom. R ne montre rien au moment du rangement. Il faut taper le nom de l'objet pour voir son contenu.</p>
+<div class="bloc" data-id="c1b"><div class="tete">Affectation</div><textarea class="code">poids <- 72        # en kilos
+taille <- 1.78     # en mètres
+imc <- poids / taille ^ 2
+imc
+round(imc, 1)      # arrondi à une décimale</textarea></div>
+<p>Les noms d'objets commencent par une lettre et ne contiennent ni espace ni accent de préférence. R distingue les majuscules des minuscules, donc <code>Imc</code> et <code>imc</code> sont deux objets différents.</p>
+<h3>Les fonctions</h3>
+<p>Une fonction prend des arguments entre parenthèses et renvoie un résultat. <code>round(imc, 1)</code> appelle la fonction <code>round</code> avec deux arguments, le nombre et le nombre de décimales. On peut nommer les arguments, ce qui rend le code plus lisible.</p>
+<div class="bloc" data-id="c1c"><div class="tete">Fonctions et arguments</div><textarea class="code">round(x = 3.14159, digits = 2)
+log(100, base = 10)
+exp(1)
+abs(-8)
+?round   # ouvre l'aide de la fonction (dans RStudio)</textarea></div>
+<div class="note"><strong>Lire l'aide.</strong> Dans RStudio, <code>?nom_de_fonction</code> affiche la liste des arguments et des exemples. C'est le réflexe à prendre devant une fonction inconnue.</div>
+<h3>Pourquoi R</h3>
+<p>R est un langage conçu par des statisticiens pour des statisticiens. Il est gratuit, libre et maintenu par une large communauté. Sa force tient à ses packages, des extensions écrites par des chercheurs du monde entier, qui couvrent presque toutes les méthodes publiées, de la régression logistique aux modèles de survie en passant par l'analyse d'enquêtes pondérées.</p>
+<p>En économie de la santé et en épidémiologie, R côtoie Stata et SAS. Il se distingue par sa gratuité, ses graphiques et la reproductibilité qu'il permet. Un script R lu dans dix ans redonnera les mêmes résultats, à condition de garder les données et de noter les versions utilisées.</p>
+<p>R lit les instructions une par une, de haut en bas. Chaque ligne est une demande adressée à R, qui répond aussitôt. C'est cette logique de dialogue que reproduit chaque bloc de cet atelier.</p>
+<h3>Lire un message d'erreur</h3>
+<p>Une erreur n'est pas un échec, c'est R qui signale qu'il n'a pas compris. Le message commence par <code>Error</code> (ou <code>Erreur</code> dans une installation française) et décrit le problème. Les trois erreurs les plus fréquentes chez les débutants sont un objet inconnu, une parenthèse oubliée et un guillemet non fermé.</p>
+<pre class="sortie fixe" style="display:block;border:1px solid var(--line);border-radius:4px">&gt; Imc
+Error: object 'Imc' not found          # l'objet s'appelle imc, en minuscules
+
+&gt; round(3.14159, 2
++                                        # R attend la parenthèse fermante
+
+&gt; mean(c(1, 2, "3"))
+[1] NA
+Warning message: argument is not numeric or logical   # un "3" entre guillemets est du texte</pre>
+<p>Le signe <code>+</code> en début de ligne, dans la console de RStudio, indique que R attend la suite d'une instruction incomplète. La touche Échap annule l'instruction en cours. Un avertissement (<code>Warning</code>) diffère d'une erreur, car R a produit un résultat, mais il conseille de le vérifier.</p>
+<p>Essaie de provoquer ces erreurs dans le bloc ci-dessous, puis corrige-les. Lire calmement le message fait gagner plus de temps que de modifier le code au hasard.</p>
+<div class="bloc" data-id="c1d"><div class="tete">À toi de provoquer une erreur</div><textarea class="code">imc <- 72 / 1.78^2
+imc            # fonctionne
+# Imc          # retire le # au début de la ligne pour voir l'erreur</textarea></div>
+<h3>Les packages</h3>
+<p>Un package ajoute des fonctions à R. Il s'installe une seule fois sur l'ordinateur avec <code>install.packages()</code>, puis se charge au début de chaque session avec <code>library()</code>. L'installation demande le nom entre guillemets, le chargement l'accepte sans.</p>
+<pre class="sortie fixe" style="display:block;border:1px solid var(--line);border-radius:4px"># Une seule fois, sur ton ordinateur
+install.packages("haven")     # lire les fichiers Stata, SPSS, SAS
+
+# À chaque nouvelle session
+library(haven)
+base <- read_dta("enquete.dta")</pre>
+<p>Si <code>library(haven)</code> renvoie « there is no package called 'haven' », le package n'est pas installé. Dans cet atelier, seul R de base est disponible. Tous les exemples s'en contentent, ce qui a un avantage, puisque ton code fonctionnera sur n'importe quelle installation de R.</p>
+<div class="note"><strong>La fonction en détail, round().</strong> <code>round(x, digits = 0)</code> arrondit <code>x</code> au nombre de décimales indiqué par <code>digits</code>. Avec <code>digits = -2</code>, elle arrondit à la centaine, ce qui sert pour présenter des montants (<code>round(12345, -2)</code> donne 12300). Ses cousines <code>floor()</code> et <code>ceiling()</code> arrondissent toujours vers le bas ou vers le haut, et <code>signif()</code> garde un nombre de chiffres significatifs.</div>
+<div class="bloc" data-id="c1e"><div class="tete">Arrondir de plusieurs façons</div><textarea class="code">depense <- 12345.678
+round(depense)          # à l'unité
+round(depense, 1)       # une décimale
+round(depense, -2)      # à la centaine
+floor(depense)          # toujours vers le bas
+ceiling(depense)        # toujours vers le haut
+signif(depense, 3)      # trois chiffres significatifs</textarea></div>
+<h3>Écrire un code lisible</h3>
+<p>Un code se relit beaucoup plus souvent qu'il ne s'écrit, par toi dans six mois ou par un collègue. Quelques habitudes simples le rendent lisible. Des noms d'objets explicites (<code>depense_totale</code> plutôt que <code>x2</code>), une espace autour de <code>&lt;-</code> et des opérateurs, une instruction par ligne et un commentaire au-dessus de chaque étape qui explique le pourquoi plutôt que le comment.</p>
+<div class="bloc" data-id="c1f"><div class="tete">Le même calcul, lisible ou non</div><textarea class="code"># Difficile à relire
+x<-150000;y<-12;z<-x/y;z
+
+# Facile à relire
+budget_annuel <- 150000            # budget santé du ménage, en FCFA
+nb_mois <- 12
+budget_mensuel <- budget_annuel / nb_mois
+budget_mensuel</textarea></div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q1" data-ok="b"><p class="q">Que renvoie 17 %% 5 ?</p><div class="rep"><button data-r="a">3</button><button data-r="b">2</button><button data-r="c">3.4</button></div><p class="expl" hidden>%% donne le reste de la division. 17 = 3 × 5 + 2.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e1a" data-x="On décompose le calcul en deux étapes nommées. Le code se relit mieux et l&#x27;objet dose_jour reste disponible pour d&#x27;autres calculs." data-sol="dose_jour &lt;- 500 * 3
+resultat &lt;- dose_jour * 7"><div class="enonce"><h4><span>Exercice 1.1</span> Une dose sur une semaine</h4><p>Un patient prend 500 mg de paracétamol trois fois par jour. Crée l'objet <code>dose_jour</code>, puis range dans <code>resultat</code> la quantité totale prise en 7 jours.</p></div><textarea class="code"># Écris ton code ici
+dose_jour <-
+resultat <- </textarea><div class="indice" hidden>Multiplie 500 par 3, puis le résultat par 7.</div></div>
+<div class="bloc ex" data-id="e1b" data-x="Le poids se divise par la taille au carré, et round(..., 1) arrondit à une décimale. Les parenthèses ne sont pas nécessaires ici, car ^ passe avant la division." data-sol="resultat &lt;- round(85 / 1.65^2, 1)"><div class="enonce"><h4><span>Exercice 1.2</span> Calculer un IMC</h4><p>Range dans <code>resultat</code> l'IMC d'une personne de 85 kg mesurant 1,65 m, arrondi à une décimale. En R, le séparateur décimal est le point.</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>Le poids divisé par la taille au carré, le tout dans round(..., 1).</div></div>
+</section>
+
+<!-- ===== Chapitre 2 ===== -->
+<section class="ch" id="ch2" data-titre="2. Vecteurs et types">
+<div class="num">Chapitre 2</div>
+<h2>Vecteurs et types de données</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Ranger plusieurs valeurs ensemble et savoir ce qu'elles contiennent.</p>
+<h3>Le vecteur, brique de base</h3>
+<p>Dans R, presque tout est un vecteur, c'est-à-dire une suite de valeurs du même type. La fonction <code>c()</code> les assemble. Un calcul appliqué à un vecteur s'applique à chaque élément, sans boucle.</p>
+<div class="bloc" data-id="c2a"><div class="tete">Créer un vecteur</div><textarea class="code">ages <- c(23, 45, 67, 34, 81, 52)
+ages
+ages + 1          # chaque âge augmente d'un an
+length(ages)      # nombre d'éléments
+mean(ages)
+1:10              # suite d'entiers de 1 à 10
+seq(0, 100, by = 25)</textarea></div>
+<h3>Les quatre types à connaître</h3>
+<p>Un vecteur est numérique (des nombres), caractère (du texte entre guillemets), logique (<code>TRUE</code> ou <code>FALSE</code>) ou facteur (des catégories). La fonction <code>class()</code> donne le type.</p>
+<div class="bloc" data-id="c2b"><div class="tete">Les types</div><textarea class="code">depenses <- c(1500, 0, 12000, 3500)
+regions <- c("Lomé", "Kara", "Savanes", "Kara")
+assure <- c(TRUE, FALSE, FALSE, TRUE)
+class(depenses)
+class(regions)
+class(assure)
+region_f <- factor(regions)
+region_f
+levels(region_f)  # les catégories, par ordre alphabétique</textarea></div>
+<p>Un vecteur mélangé devient du texte. <code>c(1, "deux")</code> transforme le 1 en <code>"1"</code>. C'est une source fréquente d'erreurs quand une colonne de chiffres contient une cellule mal saisie.</p>
+<h3>Comparer et extraire</h3>
+<p>Les comparaisons (<code>&gt;</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>) renvoient un vecteur logique. Les crochets extraient des éléments, par position ou par condition. Un vecteur logique se compte avec <code>sum()</code>, car <code>TRUE</code> vaut 1.</p>
+<div class="bloc" data-id="c2c"><div class="tete">Crochets et conditions</div><textarea class="code">ages[2]             # le deuxième élément
+ages[c(1, 3)]       # le premier et le troisième
+ages[-1]            # tout sauf le premier
+ages > 50
+ages[ages > 50]     # les âges supérieurs à 50
+sum(ages > 50)      # combien sont supérieurs à 50
+mean(ages > 50)     # quelle proportion
+ages >= 30 & ages < 60   # ET logique
+ages < 30 | ages > 75    # OU logique</textarea></div>
+<h3>Les valeurs manquantes</h3>
+<p>Une donnée absente s'écrit <code>NA</code>. Un calcul qui touche un <code>NA</code> renvoie <code>NA</code>, car R refuse de deviner. L'argument <code>na.rm = TRUE</code> écarte les valeurs manquantes, et <code>is.na()</code> les repère.</p>
+<div class="bloc" data-id="c2d"><div class="tete">NA</div><textarea class="code">tension <- c(12.5, NA, 14.1, 13.0, NA)
+mean(tension)
+mean(tension, na.rm = TRUE)
+is.na(tension)
+sum(is.na(tension))   # nombre de valeurs manquantes</textarea></div>
+<h3>Convertir un type en un autre</h3>
+<p>Les fonctions <code>as.numeric()</code>, <code>as.character()</code>, <code>as.integer()</code> et <code>as.logical()</code> changent le type d'un vecteur. Une valeur qui ne peut pas être convertie devient <code>NA</code>, avec un avertissement. C'est le cas typique d'une colonne de montants où quelqu'un a saisi « néant » ou « 5 000 » avec une espace.</p>
+<div class="bloc" data-id="c2e"><div class="tete">as.numeric() et ses pièges</div><textarea class="code">saisie <- c("2500", "4000", "néant", "1 500")
+as.numeric(saisie)                       # "néant" et "1 500" deviennent NA
+as.numeric(gsub(" ", "", saisie))        # retirer l'espace sauve "1 500"
+
+notes <- factor(c("12", "8", "15"))
+as.numeric(notes)                        # piège, donne les rangs 1, 3, 2
+as.numeric(as.character(notes))          # la bonne façon, 12 8 15</textarea></div>
+<p>Le second exemple surprend presque tout le monde. Un facteur stocke ses modalités sous forme de numéros. Le convertir directement en nombre renvoie ces numéros, pas les valeurs affichées. Il faut passer par le texte d'abord.</p>
+<h3>Fonctions utiles sur les vecteurs</h3>
+<p>Une poignée de fonctions revient sans cesse. <code>sort()</code> trie, <code>rev()</code> inverse l'ordre, <code>unique()</code> retire les doublons, <code>which()</code> donne les positions qui vérifient une condition, <code>cumsum()</code> calcule une somme cumulée et <code>round()</code> arrondit. Elles se combinent librement.</p>
+<div class="bloc" data-id="c2f"><div class="tete">Trier, chercher, cumuler</div><textarea class="code">consult <- c(3, 0, 5, 1, 0, 2, 7)
+sort(consult)                    # ordre croissant
+sort(consult, decreasing = TRUE) # ordre décroissant
+which(consult == 0)              # positions des patients sans consultation
+which.max(consult)               # position du maximum
+cumsum(consult)                  # total cumulé
+range(consult)                   # minimum et maximum
+table(consult)                   # effectif de chaque valeur</textarea></div>
+<h3>Le texte</h3>
+<p>Les chaînes de caractères ont leurs propres fonctions. <code>paste()</code> colle des morceaux, <code>nchar()</code> compte les caractères, <code>toupper()</code> et <code>tolower()</code> changent la casse, <code>substr()</code> extrait une partie et <code>grepl()</code> cherche un motif. Elles servent à nettoyer des libellés saisis de façon irrégulière, comme « Lomé », « lome » et « LOME » dans une même colonne.</p>
+<div class="bloc" data-id="c2g"><div class="tete">Manipuler du texte</div><textarea class="code">villes <- c("Lomé", "lome", "LOME ", "Kara", "kara")
+tolower(trimws(villes))                    # minuscules, espaces retirées
+table(tolower(trimws(villes)))             # "lomé" et "lome" restent distincts à cause de l'accent
+nettoye <- gsub("é", "e", tolower(trimws(villes)))
+table(nettoye)
+
+paste("Patient", 1:3)                      # colle avec une espace
+paste0("ID_", 1:3)                         # colle sans espace
+substr("TGO2021", 1, 3)                    # extrait les 3 premiers caractères
+grepl("ar", villes)                        # contient-il "ar" ?</textarea></div>
+<h3>Les listes</h3>
+<p>Un vecteur contient des valeurs d'un seul type. Une liste peut ranger des objets de natures différentes, un nombre, un vecteur de texte, un tableau. Beaucoup de résultats de R sont des listes, comme ceux des tests statistiques. Les doubles crochets <code>[[ ]]</code> ou le dollar extraient un élément.</p>
+<div class="bloc" data-id="c2h"><div class="tete">list()</div><textarea class="code">dossier <- list(
+  id = 104,
+  diagnostics = c("paludisme", "anémie"),
+  tension = c(13.2, 8.1)
+)
+dossier
+dossier$diagnostics          # un élément par son nom
+dossier[["tension"]][1]      # premier nombre de l'élément tension
+length(dossier)              # nombre d'éléments
+names(dossier)</textarea></div>
+<div class="note"><strong>La fonction en détail, seq().</strong> <code>seq(from, to, by)</code> produit une suite régulière, de <code>from</code> à <code>to</code> avec un pas <code>by</code>. L'argument <code>length.out</code> remplace <code>by</code> pour demander un nombre précis de valeurs. <code>seq_len(n)</code> donne 1, 2, …, n et sert souvent dans les boucles. <code>rep(x, times)</code> répète une valeur ou un vecteur.</div>
+<div class="bloc" data-id="c2i"><div class="tete">Suites et répétitions</div><textarea class="code">seq(18, 85, by = 10)          # bornes de classes d'âge
+seq(0, 1, length.out = 5)     # cinq valeurs entre 0 et 1
+seq_len(4)
+rep("Kara", 3)
+rep(c("F", "H"), times = 3)
+rep(c("F", "H"), each = 2)</textarea></div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q2" data-ok="b"><p class="q">Que donne mean(c(4, NA, 8)) ?</p><div class="rep"><button data-r="a">6</button><button data-r="b">NA</button><button data-r="c">Une erreur</button></div><p class="expl" hidden>Un NA dans le calcul donne NA. Il faut ajouter na.rm = TRUE pour obtenir 6.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e2a" data-x="consult &gt;= 3 donne un vecteur de TRUE et de FALSE. sum() compte les TRUE, puisque TRUE vaut 1 et FALSE vaut 0." data-sol="consult &lt;- c(0, 3, 1, 5, 2, 0, 4)
+resultat &lt;- sum(consult &gt;= 3)"><div class="enonce"><h4><span>Exercice 2.1</span> Compter les patients assidus</h4><p>Les nombres de consultations de sept patients sont 0, 3, 1, 5, 2, 0 et 4. Range-les dans <code>consult</code>, puis range dans <code>resultat</code> le nombre de patients qui ont consulté au moins 3 fois.</p></div><textarea class="code">consult <-
+resultat <- </textarea><div class="indice" hidden>consult >= 3 donne des TRUE et des FALSE, et sum() compte les TRUE.</div></div>
+<div class="bloc ex" data-id="e2b" data-x="Sans na.rm = TRUE, la moyenne vaudrait NA. L&#x27;argument écarte les deux valeurs manquantes avant le calcul." data-sol="glycemie &lt;- c(0.95, 1.30, NA, 1.05, 0.88, NA)
+resultat &lt;- round(mean(glycemie, na.rm = TRUE), 2)"><div class="enonce"><h4><span>Exercice 2.2</span> Une moyenne malgré les trous</h4><p>Les glycémies à jeun (en g/l) de six patients sont 0.95, 1.30, NA, 1.05, 0.88 et NA. Range dans <code>resultat</code> leur moyenne sans les valeurs manquantes, arrondie à deux décimales.</p></div><textarea class="code">glycemie <- c(0.95, 1.30, NA, 1.05, 0.88, NA)
+resultat <- </textarea><div class="indice" hidden>mean(..., na.rm = TRUE) dans round(..., 2).</div></div>
+</section>
+
+<!-- ===== Chapitre 3 ===== -->
+<section class="ch" id="ch3" data-titre="3. Découvrir une base">
+<div class="num">Chapitre 3</div>
+<h2>Découvrir une base de données</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Le data frame, et les cinq fonctions pour faire connaissance avec une base.</p>
+<h3>Le data frame</h3>
+<p>Une base de données se range dans un data frame. Chaque colonne est un vecteur, toutes les colonnes ont la même longueur, et chaque ligne correspond à une observation. Pour un utilisateur de Stata, c'est l'équivalent de la base en mémoire, sauf que R peut en garder plusieurs à la fois.</p>
+<div class="bloc" data-id="c3a"><div class="tete">Un petit data frame à la main</div><textarea class="code">mini <- data.frame(
+  id = 1:4,
+  sexe = c("Femme", "Homme", "Femme", "Femme"),
+  age = c(29, 61, 44, 70)
+)
+mini
+mini$age          # le dollar extrait une colonne
+mean(mini$age)</textarea></div>
+<h3>La base de l'atelier</h3>
+<p>La base <code>patients</code> est déjà chargée. Voici le code qui l'a créée par tirage au hasard. <code>set.seed()</code> fixe le point de départ du tirage, ce qui garantit que tout le monde obtient exactement la même base.</p>
+<div class="bloc" data-id="c3setup"><div class="tete">Création de la base patients (déjà exécuté au chargement)</div><textarea class="code">set.seed(2027)
+n <- 500
+patients <- data.frame(
+  id = 1:n,
+  age = round(runif(n, 18, 85)),
+  sexe = sample(c("Femme", "Homme"), n, replace = TRUE),
+  region = sample(c("Lomé", "Maritime", "Plateaux", "Centrale", "Kara", "Savanes"),
+                  n, replace = TRUE, prob = c(0.30, 0.20, 0.17, 0.11, 0.11, 0.11)),
+  milieu = sample(c("Urbain", "Rural"), n, replace = TRUE, prob = c(0.45, 0.55)),
+  assure = sample(c("Oui", "Non"), n, replace = TRUE, prob = c(0.30, 0.70)),
+  consultations = rpois(n, lambda = 2)
+)
+# Dépense de santé en FCFA, nulle sans consultation
+patients$depense <- round(rgamma(n, shape = 1.5, rate = 1 / 8000) * (patients$consultations > 0))
+# IMC avec quelques valeurs manquantes
+patients$imc <- round(rnorm(n, mean = 24, sd = 4.5), 1)
+patients$imc[sample(n, 15)] <- NA
+# Renoncement aux soins, plus fréquent sans assurance
+patients$renonce <- rbinom(n, 1, ifelse(patients$assure == "Oui", 0.15, 0.35))
+# Date de la dernière consultation, en 2026
+patients$date_consult <- as.Date("2026-01-01") + sample(0:364, n, replace = TRUE)</textarea></div>
+<h3>Faire connaissance en cinq fonctions</h3>
+<p>Face à une base inconnue, on regarde sa taille, ses premières lignes, sa structure et un résumé de chaque colonne. Ces quatre gestes évitent la plupart des mauvaises surprises.</p>
+<div class="bloc" data-id="c3b"><div class="tete">Taille et premières lignes</div><textarea class="code">dim(patients)     # lignes, colonnes
+nrow(patients)
+names(patients)   # noms des colonnes
+head(patients)    # les 6 premières lignes
+tail(patients, 3) # les 3 dernières</textarea></div>
+<div class="bloc" data-id="c3c"><div class="tete">Structure et résumé</div><textarea class="code">str(patients)        # type de chaque colonne et premières valeurs
+summary(patients)    # minimum, quartiles, moyenne, NA</textarea></div>
+<p>Dans <code>str()</code>, <code>num</code> désigne des nombres décimaux, <code>int</code> des entiers et <code>chr</code> du texte. <code>summary()</code> signale les 15 valeurs manquantes de l'IMC, et une dépense médiane bien inférieure à la moyenne, signe d'une distribution étirée vers la droite, typique des dépenses de santé.</p>
+<div class="bloc" data-id="c3d"><div class="tete">Une colonne à la loupe</div><textarea class="code">table(patients$region)                # effectifs par région
+unique(patients$milieu)               # valeurs distinctes
+range(patients$age)                   # âge minimum et maximum
+median(patients$depense)
+quantile(patients$depense, c(0.25, 0.5, 0.75, 0.9))</textarea></div>
+<h3>Les jeux de données fournis avec R</h3>
+<p>R contient des bases d'exemple, très utiles pour s'entraîner. Deux concernent la santé. <code>esoph</code> vient d'une étude cas-témoins sur le cancer de l'œsophage en Ille-et-Vilaine, et <code>infert</code> d'une étude sur l'infertilité après avortement. La commande <code>data()</code> liste toutes les bases disponibles, et <code>?esoph</code> décrit chaque variable dans RStudio.</p>
+<div class="bloc" data-id="c3e"><div class="tete">Une base réelle, esoph</div><textarea class="code">head(esoph)
+str(esoph)            # des facteurs ordonnés (Ord.factor) pour l'âge, l'alcool, le tabac
+sum(esoph$ncases)     # nombre total de cas
+sum(esoph$ncontrols)  # nombre total de témoins
+table(esoph$agegp)    # nombre de strates par classe d'âge</textarea></div>
+<p>Ces bases ne remplacent pas tes propres données, mais elles ont un avantage. Tout le monde peut reproduire ton exemple, ce qui facilite l'entraide sur les forums.</p>
+<h3>Accéder à une cellule, une ligne, une colonne</h3>
+<p>Il existe plusieurs façons d'atteindre une colonne. <code>patients$age</code>, <code>patients[["age"]]</code> et <code>patients[, "age"]</code> renvoient toutes le même vecteur. <code>patients["age"]</code>, avec des crochets simples, renvoie en revanche un data frame d'une seule colonne. La nuance compte quand on passe le résultat à une fonction qui attend un vecteur.</p>
+<div class="bloc" data-id="c3f"><div class="tete">Les différentes écritures</div><textarea class="code">patients[3, "age"]             # une cellule, ligne 3, colonne age
+patients[3, ]                  # toute la ligne 3
+head(patients$age, 4)          # vecteur
+head(patients[["age"]], 4)     # même vecteur
+class(patients["age"])         # data frame d'une colonne
+class(patients[["age"]])       # vecteur numérique</textarea></div>
+<h3>Repérer les valeurs manquantes de toute la base</h3>
+<p>Avant d'analyser une base, on dresse l'inventaire de ses trous. <code>colSums(is.na(base))</code> compte les valeurs manquantes colonne par colonne, et <code>complete.cases()</code> repère les lignes sans aucune valeur manquante. La part de lignes complètes dit combien d'observations une régression gardera.</p>
+<div class="bloc" data-id="c3g"><div class="tete">Inventaire des NA</div><textarea class="code">colSums(is.na(patients))                 # NA par colonne
+sum(complete.cases(patients))            # lignes sans aucun NA
+round(100 * mean(complete.cases(patients)), 1)   # part des lignes complètes, en %
+sapply(patients, class)                  # type de chaque colonne</textarea></div>
+<h3>Ajouter des lignes et des colonnes</h3>
+<p><code>cbind()</code> colle des colonnes côte à côte et <code>rbind()</code> empile des lignes. Pour <code>rbind()</code>, les deux tables doivent avoir les mêmes noms de colonnes. C'est la façon de réunir deux vagues d'une enquête, ou deux régions saisies dans des fichiers séparés.</p>
+<div class="bloc" data-id="c3h"><div class="tete">cbind() et rbind()</div><textarea class="code">vague1 <- data.frame(id = 1:2, age = c(34, 51))
+vague2 <- data.frame(id = 3:4, age = c(28, 66))
+ensemble <- rbind(vague1, vague2)          # empile les deux vagues
+ensemble
+
+ensemble <- cbind(ensemble, assure = c("Oui", "Non", "Non", "Oui"))
+ensemble
+dim(ensemble)</textarea></div>
+<div class="note"><strong>La fonction en détail, summary().</strong> <code>summary()</code> s'adapte à ce qu'on lui donne. Sur une colonne numérique, elle renvoie le minimum, les quartiles, la moyenne, le maximum et le nombre de NA. Sur un facteur, elle donne les effectifs de chaque modalité. Sur une régression, elle affiche les coefficients et les tests. C'est une fonction dite générique, qui choisit son comportement selon la classe de l'objet.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q3" data-ok="c"><p class="q">Quelle fonction montre le type de chaque colonne d'un data frame ?</p><div class="rep"><button data-r="a">head()</button><button data-r="b">dim()</button><button data-r="c">str()</button></div><p class="expl" hidden>str() affiche la structure, avec le type et les premières valeurs de chaque colonne.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e3a" data-x="is.na() renvoie TRUE pour chaque valeur manquante, et sum() les compte. C&#x27;est le premier contrôle à faire sur toute variable." data-sol="resultat &lt;- sum(is.na(patients$imc))"><div class="enonce"><h4><span>Exercice 3.1</span> Les IMC manquants</h4><p>Range dans <code>resultat</code> le nombre de valeurs manquantes de la colonne <code>imc</code>.</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>is.na() sur la colonne patients$imc, puis sum().</div></div>
+<div class="bloc ex" data-id="e3b" data-x="mean() sur une colonne extraite avec $ donne la moyenne, et round(..., 2) garde deux décimales." data-sol="resultat &lt;- round(mean(patients$consultations), 2)"><div class="enonce"><h4><span>Exercice 3.2</span> Le nombre moyen de consultations</h4><p>Range dans <code>resultat</code> le nombre moyen de consultations par patient, arrondi à deux décimales.</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>mean() sur patients$consultations, dans round(..., 2).</div></div>
+</section>
+
+<!-- ===== Chapitre 4 ===== -->
+<section class="ch" id="ch4" data-titre="4. Sélectionner, filtrer">
+<div class="num">Chapitre 4</div>
+<h2>Sélectionner des colonnes, filtrer des lignes</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Les crochets à deux dimensions, subset() et le tri.</p>
+<h3>La logique des crochets</h3>
+<p>Un data frame se découpe avec <code>base[lignes, colonnes]</code>. Une place laissée vide signifie « tout ». Les lignes se désignent par leur numéro ou par une condition, les colonnes par leur numéro ou leur nom.</p>
+<div class="bloc" data-id="c4a"><div class="tete">Crochets</div><textarea class="code">patients[1:3, ]                       # trois premières lignes, toutes les colonnes
+patients[1:3, c("age", "region")]     # trois lignes, deux colonnes
+head(patients[, c("id", "depense")])  # deux colonnes, toutes les lignes</textarea></div>
+<h3>Filtrer avec une condition</h3>
+<p>La condition se place à gauche de la virgule. Elle produit un vecteur de <code>TRUE</code> et de <code>FALSE</code>, et seules les lignes <code>TRUE</code> restent.</p>
+<div class="bloc" data-id="c4b"><div class="tete">Filtrer</div><textarea class="code">ages_65 <- patients[patients$age >= 65, ]
+nrow(ages_65)
+
+# Deux conditions à la fois
+kara_ruraux <- patients[patients$region == "Kara" & patients$milieu == "Rural", ]
+nrow(kara_ruraux)
+
+# Appartenance à une liste de valeurs
+nord <- patients[patients$region %in% c("Kara", "Savanes"), ]
+table(nord$region)</textarea></div>
+<p>La fonction <code>subset()</code> fait la même chose avec une écriture plus légère, sans répéter <code>patients$</code>. Elle sélectionne aussi les colonnes avec l'argument <code>select</code>.</p>
+<div class="bloc" data-id="c4c"><div class="tete">subset()</div><textarea class="code">femmes_assurees <- subset(patients, sexe == "Femme" & assure == "Oui",
+                          select = c(id, age, region, depense))
+head(femmes_assurees)
+nrow(femmes_assurees)</textarea></div>
+<div class="note"><strong>Un piège avec les NA.</strong> Une condition sur une colonne qui contient des <code>NA</code>, comme <code>patients[patients$imc &gt; 30, ]</code>, fait apparaître des lignes vides remplies de <code>NA</code>. <code>subset()</code> les écarte d'office. Avec les crochets, on ajoute <code>!is.na(patients$imc) &amp;</code> à la condition.</div>
+<h3>Trier</h3>
+<p><code>order()</code> renvoie l'ordre des lignes. Placée entre crochets, elle trie la base. Le signe moins inverse l'ordre pour une colonne numérique.</p>
+<div class="bloc" data-id="c4d"><div class="tete">Trier</div><textarea class="code">tri <- patients[order(-patients$depense), c("id", "region", "depense")]
+head(tri, 5)    # les cinq dépenses les plus élevées
+
+# Tri par région, puis par âge croissant
+head(patients[order(patients$region, patients$age), c("region", "age")])</textarea></div>
+<h3>Les opérateurs de comparaison</h3>
+<p>Toute sélection repose sur une condition, et toute condition sur un opérateur. Le tableau rassemble ceux que l'on utilise tous les jours. Le piège le plus fréquent est d'écrire <code>=</code> au lieu de <code>==</code>, car le signe simple sert à nommer un argument, pas à comparer.</p>
+<table class="stack"><thead><tr><th>Opérateur</th><th>Sens</th><th>Exemple</th></tr></thead><tbody>
+<tr><td><code>==</code></td><td>égal à</td><td><code>sexe == "Femme"</code></td></tr>
+<tr><td><code>!=</code></td><td>différent de</td><td><code>region != "Lomé"</code></td></tr>
+<tr><td><code>&gt;</code>, <code>&gt;=</code></td><td>supérieur, supérieur ou égal</td><td><code>age &gt;= 65</code></td></tr>
+<tr><td><code>&lt;</code>, <code>&lt;=</code></td><td>inférieur, inférieur ou égal</td><td><code>imc &lt; 18.5</code></td></tr>
+<tr><td><code>%in%</code></td><td>appartient à une liste</td><td><code>region %in% c("Kara", "Savanes")</code></td></tr>
+<tr><td><code>&amp;</code></td><td>et</td><td><code>age &gt;= 65 &amp; assure == "Non"</code></td></tr>
+<tr><td><code>|</code></td><td>ou</td><td><code>age &lt; 5 | age &gt;= 65</code></td></tr>
+<tr><td><code>!</code></td><td>non</td><td><code>!is.na(imc)</code></td></tr>
+</tbody></table>
+<h3>Renommer et retirer des colonnes</h3>
+<p>Les noms d'une base se lisent et se modifient avec <code>names()</code>. Pour changer un seul nom, on cible sa position avec une condition. Pour retirer des colonnes, on garde toutes celles qui ne figurent pas dans la liste à supprimer, grâce à <code>!</code> et <code>%in%</code>.</p>
+<div class="bloc" data-id="c4e"><div class="tete">names() et suppression</div><textarea class="code">copie <- patients[, c("id", "age", "sexe", "depense")]
+names(copie)
+names(copie)[names(copie) == "depense"] <- "depense_fcfa"   # renommer une colonne
+names(copie)
+
+sans_sexe <- copie[, !(names(copie) %in% c("sexe"))]        # retirer une colonne
+names(sans_sexe)</textarea></div>
+<h3>Les doublons</h3>
+<p>Une même personne saisie deux fois fausse les effectifs. <code>duplicated()</code> renvoie <code>TRUE</code> pour chaque ligne qui répète une ligne déjà vue, et <code>unique()</code> ne garde que la première occurrence. On vérifie souvent les doublons sur l'identifiant seul, car deux lignes peuvent différer par une faute de frappe tout en concernant le même patient.</p>
+<div class="bloc" data-id="c4f"><div class="tete">duplicated()</div><textarea class="code">saisie <- data.frame(id = c(1, 2, 2, 3, 4, 4),
+                     age = c(30, 45, 45, 52, 61, 16))
+duplicated(saisie)             # lignes entièrement identiques à une précédente
+duplicated(saisie$id)          # identifiant déjà vu
+saisie[duplicated(saisie$id) | duplicated(saisie$id, fromLast = TRUE), ]   # tous les id en double
+unique(saisie)                 # retire les copies exactes, l'id 4 reste deux fois</textarea></div>
+<p>Le dernier résultat montre la limite de <code>unique()</code>. L'identifiant 4 apparaît avec deux âges différents, 61 et 16. Ce n'est pas une copie exacte mais une incohérence, sans doute une inversion de chiffres. Seul un retour au questionnaire permet de trancher.</p>
+<h3>Tirer un échantillon</h3>
+<p><code>sample()</code> tire au hasard des numéros de lignes. Combiné aux crochets, il extrait un sous-échantillon, utile pour tester un code lent sur une petite partie d'une grosse base ou pour une vérification manuelle d'une dizaine de questionnaires. <code>set.seed()</code> rend le tirage reproductible.</p>
+<div class="bloc" data-id="c4g"><div class="tete">sample()</div><textarea class="code">set.seed(42)
+lignes <- sample(nrow(patients), 5)     # 5 numéros de lignes au hasard
+lignes
+patients[lignes, c("id", "age", "region")]</textarea></div>
+<div class="note"><strong>La fonction en détail, subset().</strong> <code>subset(x, subset, select)</code> prend une base <code>x</code>, une condition <code>subset</code> sur les lignes et une liste <code>select</code> de colonnes. Dans <code>select</code>, on peut écrire des intervalles de colonnes (<code>select = id:region</code>) ou des exclusions (<code>select = -imc</code>). Les lignes où la condition vaut <code>NA</code> sont écartées.</div>
+<div class="bloc" data-id="c4h"><div class="tete">select avec intervalles et exclusions</div><textarea class="code">head(subset(patients, age > 80, select = id:region))
+head(subset(patients, region == "Kara", select = -c(imc, date_consult)), 3)</textarea></div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q4" data-ok="b"><p class="q">Dans patients[patients$age &gt; 60, c("id", "sexe")], que désigne la partie à droite de la virgule ?</p><div class="rep"><button data-r="a">Les lignes gardées</button><button data-r="b">Les colonnes gardées</button><button data-r="c">Le tri</button></div><p class="expl" hidden>Les crochets se lisent [lignes, colonnes]. À droite de la virgule, on choisit les colonnes.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e4a" data-x="subset() garde les lignes qui vérifient les deux conditions à la fois, reliées par &amp;. nrow() compte ces lignes." data-sol="resultat &lt;- nrow(subset(patients, assure == &quot;Non&quot; &amp; renonce == 1))"><div class="enonce"><h4><span>Exercice 4.1</span> Renoncer sans assurance</h4><p>Range dans <code>resultat</code> le nombre de patients non assurés qui ont renoncé aux soins (<code>renonce</code> vaut 1).</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>subset() avec deux conditions reliées par &amp;, puis nrow().</div></div>
+<div class="bloc ex" data-id="e4b" data-x="On filtre d&#x27;abord la région, puis max() cherche la plus grande valeur de la colonne depense dans ce sous-ensemble." data-sol="lome &lt;- subset(patients, region == &quot;Lomé&quot;)
+resultat &lt;- max(lome$depense)"><div class="enonce"><h4><span>Exercice 4.2</span> La plus forte dépense à Lomé</h4><p>Range dans <code>resultat</code> la dépense la plus élevée observée chez les patients de Lomé.</p></div><textarea class="code">lome <-
+resultat <- </textarea><div class="indice" hidden>Filtre la région « Lomé », puis max() sur la colonne depense.</div></div>
+</section>
+
+<!-- ===== Chapitre 5 ===== -->
+<section class="ch" id="ch5" data-titre="5. Créer des variables">
+<div class="num">Chapitre 5</div>
+<h2>Créer et recoder des variables</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Ajouter des colonnes calculées, regrouper en classes, réordonner des catégories.</p>
+<h3>Ajouter une colonne</h3>
+<p>Une nouvelle colonne se crée en lui donnant un nom après le dollar. Le calcul porte sur des colonnes entières, ligne par ligne.</p>
+<div class="bloc" data-id="c5a"><div class="tete">Colonnes calculées</div><textarea class="code">patients$depense_1000 <- patients$depense / 1000      # en milliers de FCFA
+patients$cout_consult <- ifelse(patients$consultations > 0,
+                                patients$depense / patients$consultations, NA)
+head(patients[, c("depense", "consultations", "cout_consult")])</textarea></div>
+<h3>Deux modalités avec ifelse()</h3>
+<p><code>ifelse(condition, si_vrai, si_faux)</code> crée une variable à deux valeurs. Imbriquée, elle en crée davantage, mais au-delà de trois modalités <code>cut()</code> est plus lisible.</p>
+<div class="bloc" data-id="c5b"><div class="tete">ifelse()</div><textarea class="code">patients$senior <- ifelse(patients$age >= 60, "60 ans et plus", "Moins de 60 ans")
+table(patients$senior)
+
+patients$obese <- ifelse(patients$imc >= 30, 1, 0)   # les NA restent NA
+table(patients$obese, useNA = "ifany")</textarea></div>
+<h3>Des classes avec cut()</h3>
+<p><code>cut()</code> découpe une variable numérique en intervalles. L'argument <code>right = FALSE</code> ferme les intervalles à gauche, si bien que 40 ans tombe dans la classe « 40-59 ».</p>
+<div class="bloc" data-id="c5c"><div class="tete">cut()</div><textarea class="code">patients$classe_age <- cut(patients$age,
+                           breaks = c(18, 40, 60, Inf),
+                           labels = c("18-39", "40-59", "60 et plus"),
+                           right = FALSE)
+table(patients$classe_age)
+
+patients$classe_imc <- cut(patients$imc, breaks = c(0, 18.5, 25, 30, Inf),
+                           labels = c("Maigreur", "Normal", "Surpoids", "Obésité"),
+                           right = FALSE)
+table(patients$classe_imc, useNA = "ifany")</textarea></div>
+<h3>Réordonner un facteur</h3>
+<p>Par défaut, les modalités d'un facteur suivent l'ordre alphabétique. Pour un tableau ou un graphique, on préfère souvent un ordre géographique ou logique, que l'on impose avec <code>levels</code>. La première modalité sert aussi de référence dans les régressions.</p>
+<div class="bloc" data-id="c5d"><div class="tete">factor() et levels</div><textarea class="code">patients$region <- factor(patients$region,
+                          levels = c("Lomé", "Maritime", "Plateaux", "Centrale", "Kara", "Savanes"))
+table(patients$region)    # du sud au nord</textarea></div>
+<h3>Traduire des codes et repérer les faux zéros</h3>
+<p>Les bases d'enquête arrivent souvent codées en chiffres, avec un dictionnaire des variables à côté. Le sexe vaut 1 ou 2, et un montant inconnu est parfois saisi 9999 ou 99. Avant toute analyse, on traduit les codes en libellés avec <code>factor()</code> et on transforme les codes spéciaux en <code>NA</code>. Sinon, une moyenne de dépenses peut être gonflée par des « 9999 » qui n'ont rien d'une dépense.</p>
+<div class="bloc" data-id="c5e"><div class="tete">Codes et valeurs spéciales</div><textarea class="code">brut <- data.frame(sexe = c(1, 2, 2, 1, 2),
+                   montant = c(2500, 9999, 4000, 0, 9999))   # 9999 = ne sait pas
+mean(brut$montant)                     # moyenne faussée par les 9999
+
+brut$montant[brut$montant == 9999] <- NA
+mean(brut$montant, na.rm = TRUE)       # moyenne sur les montants connus
+
+brut$sexe <- factor(brut$sexe, levels = c(1, 2), labels = c("Homme", "Femme"))
+brut</textarea></div>
+<div class="note"><strong>Lire le questionnaire.</strong> Le sens d'un code se trouve dans le questionnaire et le dictionnaire de l'enquête, jamais dans les données seules. Un 0 peut signifier « aucune dépense » ou « question non posée », et les deux ne se traitent pas de la même façon.</div>
+<h3>Plus de deux catégories avec des conditions</h3>
+<p>Quand les classes ne se résument pas à des bornes numériques, on combine plusieurs conditions. Une méthode lisible consiste à créer la variable avec une valeur par défaut, puis à la remplacer bloc par bloc. Chaque ligne du code se lit comme une règle de recodage.</p>
+<div class="bloc" data-id="c5f"><div class="tete">Recodage par règles</div><textarea class="code">patients$profil <- "Autre"
+patients$profil[patients$assure == "Non" & patients$milieu == "Rural"] <- "Rural non assuré"
+patients$profil[patients$assure == "Oui"] <- "Assuré"
+table(patients$profil)</textarea></div>
+<p>L'ordre des lignes compte, car une ligne écrase ce que la précédente a écrit. Ici, un patient assuré reste « Assuré » quel que soit son milieu, puisque cette règle passe en dernier.</p>
+<h3>Regrouper des modalités</h3>
+<p>Six régions donnent parfois des effectifs trop faibles. On les regroupe alors en grandes zones. <code>%in%</code> associe chaque région à sa zone, et un vecteur nommé fait office de table de correspondance, une technique efficace quand les modalités sont nombreuses.</p>
+<div class="bloc" data-id="c5g"><div class="tete">Table de correspondance</div><textarea class="code">zone_de <- c("Lomé" = "Sud", "Maritime" = "Sud", "Plateaux" = "Centre",
+             "Centrale" = "Centre", "Kara" = "Nord", "Savanes" = "Nord")
+patients$zone <- zone_de[as.character(patients$region)]
+table(patients$region, patients$zone)</textarea></div>
+<h3>Transformer une variable numérique</h3>
+<p>Certaines analyses demandent une variable transformée. Le logarithme réduit l'asymétrie des dépenses. <code>log1p(x)</code>, qui calcule log(1 + x), accepte les zéros. La standardisation avec <code>scale()</code> centre la variable sur 0 et la ramène à un écart-type de 1, pour comparer des variables d'unités différentes.</p>
+<div class="bloc" data-id="c5h"><div class="tete">log, log1p, scale</div><textarea class="code">patients$log_dep <- log1p(patients$depense)          # log(1 + dépense), accepte 0
+summary(patients$log_dep)
+patients$age_std <- as.numeric(scale(patients$age))   # âge centré réduit
+round(c(moyenne = mean(patients$age_std), ecart_type = sd(patients$age_std)), 3)</textarea></div>
+<h3>Créer plusieurs variables d'un coup</h3>
+<p><code>transform()</code> ajoute ou modifie plusieurs colonnes dans une seule instruction, sans répéter <code>patients$</code>. Le résultat est une nouvelle base, qu'il faut ranger dans un objet.</p>
+<div class="bloc" data-id="c5i"><div class="tete">transform()</div><textarea class="code">essai <- transform(patients[, c("id", "age", "depense", "consultations")],
+                   depense_1000 = depense / 1000,
+                   age_10 = age %/% 10 * 10,
+                   gros_consommateur = consultations >= 4)
+head(essai)</textarea></div>
+<div class="note"><strong>La fonction en détail, ifelse().</strong> <code>ifelse(test, oui, non)</code> examine <code>test</code> élément par élément et renvoie la valeur <code>oui</code> où le test est vrai, <code>non</code> où il est faux, et <code>NA</code> où il est manquant. Elle travaille sur des vecteurs entiers, contrairement à <code>if</code>, qui n'examine qu'une seule condition. Les résultats prennent le type des valeurs fournies, du texte si <code>oui</code> et <code>non</code> sont du texte.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q5" data-ok="b"><p class="q">Avec cut(age, breaks = c(18, 40, 60, Inf), right = FALSE), dans quelle classe tombe un patient de 40 ans ?</p><div class="rep"><button data-r="a">18-39</button><button data-r="b">40-59</button><button data-r="c">Aucune, il devient NA</button></div><p class="expl" hidden>right = FALSE ferme les intervalles à gauche. 40 appartient à [40, 60).</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e5a" data-x="ifelse() crée une variable 0/1 en une ligne, et la somme d&#x27;une variable 0/1 donne le nombre de 1." data-sol="patients$depense_nulle &lt;- ifelse(patients$depense == 0, 1, 0)
+resultat &lt;- sum(patients$depense_nulle)"><div class="enonce"><h4><span>Exercice 5.1</span> Les dépenses nulles</h4><p>Crée dans <code>patients</code> une colonne <code>depense_nulle</code> qui vaut 1 quand la dépense est égale à 0 et 0 sinon. Range ensuite dans <code>resultat</code> le nombre de patients sans aucune dépense.</p></div><textarea class="code">patients$depense_nulle <-
+resultat <- </textarea><div class="indice" hidden>ifelse(patients$depense == 0, 1, 0), puis sum() de la nouvelle colonne.</div></div>
+<div class="bloc ex" data-id="e5b" data-x="right = FALSE ferme les intervalles à gauche, donc 0 tombe dans « Aucune », 1 et 2 dans « 1 ou 2 ». as.vector() retire les noms du tableau." data-sol="classe &lt;- cut(patients$consultations, breaks = c(0, 1, 3, Inf), labels = c(&quot;Aucune&quot;, &quot;1 ou 2&quot;, &quot;3 et plus&quot;), right = FALSE)
+resultat &lt;- as.vector(table(classe))"><div class="enonce"><h4><span>Exercice 5.2</span> Des classes de consultations</h4><p>Découpe <code>consultations</code> en trois classes, « Aucune » (0), « 1 ou 2 » et « 3 et plus ». Range dans <code>resultat</code> les trois effectifs, sous forme de vecteur, avec <code>as.vector(table(...))</code>.</p></div><textarea class="code">classe <- cut(patients$consultations, breaks = c(0, 1, 3, Inf),
+              labels = c("Aucune", "1 ou 2", "3 et plus"), right = FALSE)
+resultat <- </textarea><div class="indice" hidden>Les bornes sont déjà écrites. Il reste as.vector(table(classe)).</div></div>
+</section>
+
+<!-- ===== Chapitre 6 ===== -->
+<section class="ch" id="ch6" data-titre="6. Résumer par groupe">
+<div class="num">Chapitre 6</div>
+<h2>Résumer et comparer des groupes</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Effectifs, pourcentages, tableaux croisés et moyennes par groupe.</p>
+<h3>Effectifs et pourcentages</h3>
+<p><code>table()</code> compte, <code>prop.table()</code> transforme les effectifs en proportions. Multipliées par 100 et arrondies, elles donnent les pourcentages d'un tableau de résultats.</p>
+<div class="bloc" data-id="c6a"><div class="tete">Une variable</div><textarea class="code">t_assure <- table(patients$assure)
+t_assure
+round(100 * prop.table(t_assure), 1)</textarea></div>
+<h3>Le tableau croisé</h3>
+<p>Avec deux variables, <code>table()</code> produit un tableau croisé. L'argument <code>margin</code> de <code>prop.table()</code> choisit le sens des pourcentages, 1 pour les lignes et 2 pour les colonnes. Ici, les pourcentages en ligne donnent le taux de renoncement selon l'assurance.</p>
+<div class="bloc" data-id="c6b"><div class="tete">Deux variables</div><textarea class="code">croise <- table(patients$assure, patients$renonce)
+croise
+round(100 * prop.table(croise, margin = 1), 1)   # % en ligne
+addmargins(croise)                               # avec les totaux</textarea></div>
+<h3>Moyennes par groupe</h3>
+<p><code>tapply()</code> applique une fonction à une variable, groupe par groupe. <code>aggregate()</code> fait de même et renvoie un data frame, plus pratique pour la suite, avec une formule de la forme <code>variable ~ groupe</code>.</p>
+<div class="bloc" data-id="c6c"><div class="tete">tapply() et aggregate()</div><textarea class="code">tapply(patients$depense, patients$region, mean)
+round(tapply(patients$renonce, patients$milieu, mean), 3)   # taux de renoncement
+
+aggregate(depense ~ region, data = patients, FUN = median)
+aggregate(cbind(depense, consultations) ~ assure + milieu, data = patients, FUN = mean)</textarea></div>
+<div class="note"><strong>Moyenne d'une variable 0/1.</strong> La moyenne d'une variable qui vaut 0 ou 1 est une proportion. <code>mean(patients$renonce)</code> donne directement la part de patients qui renoncent.</div>
+<h3>Fusionner deux tables</h3>
+<p><code>merge()</code> rapproche deux data frames par une clé commune, comme <code>merge</code> dans Stata. On l'utilise par exemple pour ajouter à chaque patient une caractéristique de sa région.</p>
+<div class="bloc" data-id="c6d"><div class="tete">merge()</div><textarea class="code">infos_region <- data.frame(
+  region = c("Lomé", "Maritime", "Plateaux", "Centrale", "Kara", "Savanes"),
+  medecins_10000 = c(2.1, 0.6, 0.5, 0.6, 0.7, 0.3)    # valeurs fictives
+)
+fusion <- merge(patients, infos_region, by = "region")
+dim(fusion)
+head(fusion[, c("id", "region", "medecins_10000")])</textarea></div>
+<h3>Plusieurs statistiques par groupe</h3>
+<p><code>aggregate()</code> accepte n'importe quelle fonction, y compris une fonction écrite sur place qui renvoie plusieurs nombres. On obtient ainsi l'effectif, la moyenne et l'écart-type de chaque groupe dans un seul tableau.</p>
+<div class="bloc" data-id="c6e"><div class="tete">Effectif, moyenne, écart-type</div><textarea class="code">res <- aggregate(depense ~ region, data = patients,
+                 FUN = function(x) c(n = length(x), moyenne = round(mean(x)), ecart_type = round(sd(x))))
+res</textarea></div>
+<h3>Tableaux à trois variables</h3>
+<p>Une troisième variable se croise avec <code>xtabs()</code> ou <code>table()</code>. <code>ftable()</code> aplatit le résultat pour le rendre lisible à l'écran. On peut ainsi examiner le renoncement selon l'assurance, séparément en ville et à la campagne.</p>
+<div class="bloc" data-id="c6f"><div class="tete">xtabs() et ftable()</div><textarea class="code">t3 <- xtabs(~ milieu + assure + renonce, data = patients)
+ftable(t3)
+# Taux de renoncement par milieu et assurance
+round(100 * tapply(patients$renonce, list(patients$milieu, patients$assure), mean), 1)</textarea></div>
+<h3>Décrire une distribution par groupe</h3>
+<p>La moyenne résume mal une distribution asymétrique. Les quantiles par groupe montrent toute la forme, où se situent la moitié des patients et ce que paient les 10 % qui dépensent le plus. <code>tapply()</code> accepte <code>quantile</code> comme fonction.</p>
+<div class="bloc" data-id="c6g"><div class="tete">Quantiles par groupe</div><textarea class="code">q <- tapply(patients$depense, patients$assure, quantile, probs = c(0.25, 0.5, 0.75, 0.9))
+q
+do.call(rbind, q)        # rassemble les résultats en un tableau</textarea></div>
+<h3>Comparer deux groupes avec un rapport</h3>
+<p>En économie de la santé, on exprime souvent un écart sous forme de rapport ou de différence. Le rapport des taux de renoncement entre non-assurés et assurés se calcule à partir des moyennes par groupe. Il ne prouve pas que l'assurance réduit le renoncement, il décrit l'écart observé.</p>
+<div class="bloc" data-id="c6h"><div class="tete">Rapport et différence de taux</div><textarea class="code">taux <- tapply(patients$renonce, patients$assure, mean)
+round(taux, 3)
+round(taux["Non"] / taux["Oui"], 2)          # rapport des taux
+round(100 * (taux["Non"] - taux["Oui"]), 1)  # différence en points de pourcentage</textarea></div>
+<div class="note"><strong>La fonction en détail, tapply().</strong> <code>tapply(X, INDEX, FUN, ...)</code> découpe le vecteur <code>X</code> selon les groupes définis par <code>INDEX</code> et applique <code>FUN</code> à chaque morceau. <code>INDEX</code> peut être une liste de deux variables, ce qui donne un tableau croisé de statistiques. Les arguments placés après <code>FUN</code> lui sont transmis, comme <code>na.rm = TRUE</code> pour <code>mean</code>.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q6" data-ok="a"><p class="q">prop.table(table(a, b), margin = 1) calcule des pourcentages…</p><div class="rep"><button data-r="a">en ligne</button><button data-r="b">en colonne</button><button data-r="c">sur le total</button></div><p class="expl" hidden>margin = 1 désigne les lignes, margin = 2 les colonnes. Sans margin, on divise par le total.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e6a" data-x="La moyenne d&#x27;une variable 0/1 est une proportion. Multipliée par 100 et arrondie, elle devient un pourcentage lisible." data-sol="resultat &lt;- round(100 * mean(patients$renonce[patients$milieu == &quot;Rural&quot;]), 1)"><div class="enonce"><h4><span>Exercice 6.1</span> Le renoncement en milieu rural</h4><p>Range dans <code>resultat</code> le pourcentage de patients ruraux qui ont renoncé aux soins, arrondi à une décimale.</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>La moyenne de renonce chez les ruraux donne une proportion. Multiplie par 100 et arrondis.</div></div>
+<div class="bloc ex" data-id="e6b" data-x="which.max() donne la position du maximum dans le vecteur des moyennes, et names() le nom de la région à cette position." data-sol="moy &lt;- tapply(patients$depense, patients$region, mean)
+resultat &lt;- names(which.max(moy))"><div class="enonce"><h4><span>Exercice 6.2</span> La région qui dépense le plus</h4><p>Range dans <code>resultat</code> le nom de la région dont la dépense moyenne est la plus élevée. La fonction <code>which.max()</code> renvoie la position du maximum, et <code>names()</code> son nom.</p></div><textarea class="code">moy <- tapply(patients$depense, patients$region, mean)
+resultat <- </textarea><div class="indice" hidden>names(which.max(moy)).</div></div>
+</section>
+
+<!-- ===== Chapitre 7 ===== -->
+<section class="ch" id="ch7" data-titre="7. Graphiques">
+<div class="num">Chapitre 7</div>
+<h2>Faire parler les données en graphiques</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Histogramme, diagramme en barres, boîte à moustaches et nuage de points.</p>
+<p>R de base dessine un graphique en une ligne. Les graphiques s'affichent sous le bloc après exécution. Leur aspect se règle avec des arguments communs, <code>main</code> pour le titre, <code>xlab</code> et <code>ylab</code> pour les axes, <code>col</code> pour la couleur.</p>
+<h3>La distribution d'une variable</h3>
+<div class="bloc" data-id="c7a" data-plot="1"><div class="tete">Histogramme</div><textarea class="code">hist(patients$age, breaks = 15, col = "#3b5bdb", border = "white",
+     main = "Âge des patients", xlab = "Âge (années)", ylab = "Effectif")</textarea></div>
+<p>Les dépenses de santé sont très asymétriques. Beaucoup de petites dépenses, quelques très grosses. Le logarithme resserre l'échelle et rend la distribution lisible. On l'applique aux dépenses positives, car le logarithme de 0 n'existe pas.</p>
+<div class="bloc" data-id="c7b" data-plot="1"><div class="tete">Une variable asymétrique</div><textarea class="code">par(mfrow = c(1, 2))     # deux graphiques côte à côte
+positives <- patients$depense[patients$depense > 0]
+hist(positives, col = "#e0115f", border = "white", main = "Dépense (FCFA)", xlab = "")
+hist(log(positives), col = "#0b1f4b", border = "white", main = "Logarithme de la dépense", xlab = "")
+par(mfrow = c(1, 1))</textarea></div>
+<h3>Comparer des catégories</h3>
+<div class="bloc" data-id="c7c" data-plot="1"><div class="tete">Diagramme en barres</div><textarea class="code">taux <- tapply(patients$renonce, patients$region, mean) * 100
+barplot(taux, col = "#0b1f4b", ylim = c(0, 50),
+        main = "Renoncement aux soins par région (%)", ylab = "%")</textarea></div>
+<div class="bloc" data-id="c7d" data-plot="1"><div class="tete">Boîtes à moustaches</div><textarea class="code">boxplot(depense ~ assure, data = subset(patients, depense > 0), log = "y",
+        col = c("#f3b3cc", "#9fb4f0"), main = "Dépense selon l'assurance",
+        xlab = "Assuré", ylab = "Dépense (FCFA, échelle log)")</textarea></div>
+<h3>Le lien entre deux variables</h3>
+<div class="bloc" data-id="c7e" data-plot="1"><div class="tete">Nuage de points</div><textarea class="code">plot(patients$age, patients$imc, pch = 19, col = adjustcolor("#0b1f4b", 0.4),
+     main = "IMC selon l'âge", xlab = "Âge", ylab = "IMC")
+abline(lm(imc ~ age, data = patients), col = "#e0115f", lwd = 2)   # droite de régression</textarea></div>
+<h3>Colorer par groupe et ajouter une légende</h3>
+<p>Une couleur par groupe se choisit en indexant un vecteur de couleurs par le facteur. <code>legend()</code> ajoute ensuite la clé de lecture, à l'emplacement indiqué par un mot comme <code>"topright"</code>.</p>
+<div class="bloc" data-id="c7f" data-plot="1"><div class="tete">Couleurs et légende</div><textarea class="code">couleurs <- c(Femme = "#e0115f", Homme = "#3b5bdb")
+plot(patients$age, patients$imc, pch = 19, cex = 0.8,
+     col = adjustcolor(couleurs[patients$sexe], 0.5),
+     main = "IMC selon l'âge et le sexe", xlab = "Âge", ylab = "IMC")
+legend("topright", legend = names(couleurs), col = couleurs, pch = 19, bty = "n")</textarea></div>
+<h3>Enregistrer un graphique</h3>
+<p>Pour un rapport, on enregistre le graphique dans un fichier. <code>png()</code> ouvre le fichier, le graphique s'y dessine, et <code>dev.off()</code> le ferme. Sans <code>dev.off()</code>, le fichier reste vide.</p>
+<div class="bloc" data-id="c7g"><div class="tete">png() et dev.off()</div><textarea class="code">png("age_patients.png", width = 1200, height = 800, res = 150)
+hist(patients$age, col = "#3b5bdb", main = "Âge des patients", xlab = "Âge")
+dev.off()
+file.exists("age_patients.png")
+file.info("age_patients.png")$size   # taille du fichier en octets</textarea></div>
+<div class="note"><strong>Pour aller plus loin.</strong> Le package <code>ggplot2</code> produit des graphiques plus soignés avec une grammaire en couches. Il s'installe sur ton ordinateur avec <code>install.packages("ggplot2")</code>. Le chapitre 12 montre les équivalences.</div>
+<h3>Les réglages communs à tous les graphiques</h3>
+<p>Les fonctions graphiques de R partagent les mêmes arguments. Une fois appris, ils servent partout.</p>
+<table class="stack"><thead><tr><th>Argument</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody>
+<tr><td><code>main</code></td><td>titre</td><td><code>main = "Âge des patients"</code></td></tr>
+<tr><td><code>xlab</code>, <code>ylab</code></td><td>titres des axes</td><td><code>xlab = "Âge (années)"</code></td></tr>
+<tr><td><code>xlim</code>, <code>ylim</code></td><td>étendue des axes</td><td><code>ylim = c(0, 50)</code></td></tr>
+<tr><td><code>col</code></td><td>couleur</td><td><code>col = "#2a6fc0"</code></td></tr>
+<tr><td><code>pch</code></td><td>forme des points (19 plein, 1 creux)</td><td><code>pch = 19</code></td></tr>
+<tr><td><code>cex</code></td><td>taille des points ou du texte</td><td><code>cex = 0.8</code></td></tr>
+<tr><td><code>lty</code>, <code>lwd</code></td><td>type et épaisseur des lignes</td><td><code>lty = 2, lwd = 2</code></td></tr>
+</tbody></table>
+<h3>Courbes et séries dans le temps</h3>
+<p><code>plot()</code> avec <code>type = "l"</code> relie les points par une ligne, et <code>type = "b"</code> montre à la fois points et ligne. <code>lines()</code> ajoute une seconde série sur le même graphique. C'est la forme naturelle pour une évolution mensuelle.</p>
+<div class="bloc" data-id="c7h" data-plot="1"><div class="tete">Une série mensuelle</div><textarea class="code">mois <- as.numeric(format(patients$date_consult, "%m"))
+assures <- table(factor(mois[patients$assure == "Oui"], levels = 1:12))
+non_assures <- table(factor(mois[patients$assure == "Non"], levels = 1:12))
+plot(1:12, as.vector(non_assures), type = "b", pch = 19, col = "#163f73",
+     ylim = c(0, max(non_assures) + 5), xlab = "Mois", ylab = "Patients",
+     main = "Dernière consultation par mois, selon l'assurance")
+lines(1:12, as.vector(assures), type = "b", pch = 17, col = "#e0115f")
+legend("topright", c("Non assurés", "Assurés"), col = c("#163f73", "#e0115f"),
+       pch = c(19, 17), bty = "n")</textarea></div>
+<h3>Barres groupées</h3>
+<p>Un tableau croisé passé à <code>barplot()</code> donne des barres empilées. L'argument <code>beside = TRUE</code> les place côte à côte, plus faciles à comparer. Une légende indique quelle couleur correspond à quelle modalité.</p>
+<div class="bloc" data-id="c7i" data-plot="1"><div class="tete">beside = TRUE</div><textarea class="code">tab <- table(patients$assure, patients$region)
+barplot(tab, beside = TRUE, col = c("#9fb4f0", "#163f73"), ylim = c(0, 120),
+        legend.text = TRUE, args.legend = list(x = "topright", bty = "n", title = "Assuré"),
+        main = "Patients par région et assurance", ylab = "Effectif")</textarea></div>
+<h3>Courbe de densité</h3>
+<p>Une densité lisse l'histogramme en une courbe continue. Superposer deux densités compare deux distributions mieux que deux histogrammes séparés.</p>
+<div class="bloc" data-id="c7j" data-plot="1"><div class="tete">density()</div><textarea class="code">d_f <- density(patients$imc[patients$sexe == "Femme"], na.rm = TRUE)
+d_h <- density(patients$imc[patients$sexe == "Homme"], na.rm = TRUE)
+plot(d_f, col = "#e0115f", lwd = 2, main = "Distribution de l'IMC selon le sexe", xlab = "IMC")
+lines(d_h, col = "#2a6fc0", lwd = 2)
+abline(v = 25, lty = 2)                       # seuil du surpoids
+legend("topright", c("Femmes", "Hommes"), col = c("#e0115f", "#2a6fc0"), lwd = 2, bty = "n")</textarea></div>
+<p>Un bon graphique répond à une seule question. Avant de le dessiner, formule cette question en une phrase, puis choisis la forme qui y répond le plus directement, une distribution, une comparaison, une évolution ou une relation.</p>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q7" data-ok="b"><p class="q">Pourquoi appeler dev.off() après png() ?</p><div class="rep"><button data-r="a">Pour effacer le graphique</button><button data-r="b">Pour fermer et écrire le fichier</button><button data-r="c">Pour changer de couleur</button></div><p class="expl" hidden>Tant que le périphérique reste ouvert, le fichier n'est pas finalisé.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e7a" data-x="table() compte les patients de chaque classe d&#x27;âge, et barplot() dessine directement ce tableau." data-sol="resultat &lt;- table(patients$classe_age)
+barplot(resultat, col = &quot;#3b5bdb&quot;, main = &quot;Patients par classe d'âge&quot;)"><div class="enonce"><h4><span>Exercice 7.1</span> Un graphique des classes d'âge</h4><p>Range dans <code>resultat</code> le tableau des effectifs de <code>classe_age</code> (créée au chapitre 5), puis dessine-le avec <code>barplot()</code>. Si la colonne n'existe pas, exécute d'abord les blocs du chapitre 5.</p></div><textarea class="code">resultat <-
+barplot(resultat)</textarea><div class="indice" hidden>table(patients$classe_age).</div></div>
+</section>
+
+<!-- ===== Chapitre 8 ===== -->
+<section class="ch" id="ch8" data-titre="8. Tests et régression">
+<div class="num">Chapitre 8</div>
+<h2>Tester une différence, estimer une relation</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Test du khi-deux, test de Student, régression par les MCO, modèles logit et probit, effets marginaux.</p>
+<h3>Deux variables qualitatives</h3>
+<p>Le test du khi-deux examine si deux variables qualitatives sont indépendantes. Une p-valeur faible indique que l'écart observé entre les groupes serait peu probable si les variables étaient indépendantes. Elle ne dit rien de la taille de l'écart, qu'il faut lire dans le tableau.</p>
+<div class="bloc" data-id="c8a"><div class="tete">Khi-deux</div><textarea class="code">tab <- table(patients$assure, patients$renonce)
+round(100 * prop.table(tab, 1), 1)
+chisq.test(tab)</textarea></div>
+<h3>Une moyenne entre deux groupes</h3>
+<p>Le test de Student compare deux moyennes. La version de Welch, utilisée par défaut dans R, ne suppose pas des variances égales.</p>
+<div class="bloc" data-id="c8b"><div class="tete">Test de Student</div><textarea class="code">t.test(depense ~ milieu, data = patients)</textarea></div>
+<h3>La régression linéaire par les MCO</h3>
+<p><code>lm()</code> estime une régression par les moindres carrés ordinaires (MCO). La formule place la variable expliquée à gauche du tilde et les variables explicatives à droite. Une variable caractère ou facteur devient automatiquement un ensemble d'indicatrices, avec la première modalité en référence.</p>
+<div class="bloc" data-id="c8c"><div class="tete">lm()</div><textarea class="code">modele <- lm(log(depense) ~ age + sexe + assure + milieu,
+             data = subset(patients, depense > 0))
+summary(modele)
+round(confint(modele), 3)   # intervalles de confiance à 95 %</textarea></div>
+<p>Avec la dépense en logarithme, un coefficient se lit approximativement comme une variation en pourcentage. Ces données étant tirées au hasard, l'absence d'effet net de la plupart des variables est attendue. C'est aussi un rappel utile, la régression ne trouve que ce que les données contiennent.</p>
+<h3>Le modèle logit</h3>
+<p>Pour une variable à expliquer binaire, comme le renoncement, on utilise <code>glm()</code> avec <code>family = binomial</code>. L'exponentielle des coefficients donne des rapports de cotes (odds ratios).</p>
+<div class="bloc" data-id="c8d"><div class="tete">glm() logistique</div><textarea class="code">logit <- glm(renonce ~ assure + age + milieu, data = patients, family = binomial)
+summary(logit)
+round(exp(cbind(OR = coef(logit), confint.default(logit))), 2)</textarea></div>
+<div class="note"><strong>Association et causalité.</strong> Un rapport de cotes de 0,4 pour les assurés décrit une association. Conclure que l'assurance réduit le renoncement demande un raisonnement sur la sélection des assurés, que ce modèle ne fournit pas.</div>
+<h3>Intervalle de confiance d'une moyenne et d'une proportion</h3>
+<p>Une moyenne calculée sur un échantillon n'est qu'une estimation. L'intervalle de confiance à 95 % donne la plage des valeurs compatibles avec les données. <code>t.test()</code> le fournit pour une moyenne et <code>prop.test()</code> pour une proportion.</p>
+<div class="bloc" data-id="c8e"><div class="tete">t.test() et prop.test()</div><textarea class="code">t.test(patients$age)$conf.int                  # IC 95 % de l'âge moyen
+n_renonce <- sum(patients$renonce)
+prop.test(n_renonce, nrow(patients))$conf.int  # IC 95 % de la part de renoncement</textarea></div>
+<h3>La corrélation</h3>
+<p>Le coefficient de corrélation de Pearson mesure la force d'une relation linéaire entre deux variables numériques, de -1 à 1. Celui de Spearman, fondé sur les rangs, résiste mieux aux valeurs extrêmes, fréquentes dans les dépenses. <code>cor.test()</code> ajoute un test et un intervalle de confiance.</p>
+<div class="bloc" data-id="c8f"><div class="tete">cor() et cor.test()</div><textarea class="code">cor(patients$consultations, patients$depense)                       # Pearson
+cor(patients$consultations, patients$depense, method = "spearman")  # Spearman
+cor.test(patients$age, patients$imc)</textarea></div>
+<h3>Comparer plus de deux groupes</h3>
+<p>Pour comparer une moyenne entre plusieurs groupes, l'analyse de variance (<code>aov()</code>) teste l'hypothèse que toutes les moyennes sont égales. Son équivalent fondé sur les rangs, le test de Kruskal-Wallis, convient aux variables asymétriques comme la dépense.</p>
+<div class="bloc" data-id="c8g"><div class="tete">ANOVA et Kruskal-Wallis</div><textarea class="code">summary(aov(imc ~ region, data = patients))
+kruskal.test(depense ~ region, data = patients)</textarea></div>
+<h3>Prédire avec un modèle</h3>
+<p>Un modèle estimé sert aussi à prédire. <code>predict()</code> calcule la valeur attendue pour de nouveaux profils. Pour une régression logistique, l'argument <code>type = "response"</code> renvoie une probabilité plutôt qu'un logarithme de cote.</p>
+<div class="bloc" data-id="c8h"><div class="tete">predict()</div><textarea class="code">m_logit <- glm(renonce ~ assure + age + milieu, data = patients, family = binomial)
+profils <- data.frame(assure = c("Non", "Oui"), age = 45, milieu = "Rural")
+round(predict(m_logit, newdata = profils, type = "response"), 3)   # probabilité de renoncer</textarea></div>
+<div class="note"><strong>La fonction en détail, lm().</strong> <code>lm(formule, data)</code> estime une régression linéaire. Dans la formule, <code>y ~ x1 + x2</code> ajoute des variables, <code>x1:x2</code> ajoute leur interaction, <code>x1 * x2</code> ajoute les deux variables et leur interaction, <code>I(x^2)</code> ajoute un carré et <code>- 1</code> retire la constante. <code>coef()</code>, <code>confint()</code>, <code>residuals()</code> et <code>fitted()</code> extraient les éléments du modèle.</div>
+<div class="bloc" data-id="c8i"><div class="tete">Interaction et terme au carré</div><textarea class="code">m2 <- lm(imc ~ age + I(age^2) + sexe, data = patients)
+round(coef(m2), 4)
+m3 <- lm(log1p(depense) ~ assure * milieu, data = patients)
+round(coef(m3), 3)</textarea></div>
+
+<h3>Le modèle probit</h3>
+<p>Le probit répond à la même question que le logit, la probabilité d'un événement binaire, mais il suppose une loi normale là où le logit suppose une loi logistique. Dans <code>glm()</code>, il suffit de changer le lien avec <code>family = binomial(link = "probit")</code>. Les coefficients probit sont en général 1,6 à 1,8 fois plus petits que les coefficients logit, car les deux lois n'ont pas la même échelle, mais leurs signes et leurs significativités concordent presque toujours.</p>
+<div class="bloc" data-id="c8j"><div class="tete">glm() probit</div><textarea class="code">probit <- glm(renonce ~ assure + age + milieu, data = patients,
+              family = binomial(link = "probit"))
+summary(probit)
+
+logit <- glm(renonce ~ assure + age + milieu, data = patients, family = binomial)
+round(cbind(logit = coef(logit), probit = coef(probit), rapport = coef(logit) / coef(probit)), 3)</textarea></div>
+<p>Un coefficient probit ne se lit pas directement en points de probabilité. Il indique le sens de l'effet sur l'indice latent. Pour une lecture en termes de probabilité, on calcule des effets marginaux.</p>
+<h3>Les effets marginaux moyens</h3>
+<p>L'effet marginal moyen d'une variable est la variation moyenne de la probabilité prédite quand cette variable change, calculée pour chaque individu puis moyennée. Pour une variable continue comme l'âge, c'est la dérivée de la probabilité. Pour une variable binaire comme l'assurance, c'est la différence entre la probabilité prédite si tout le monde était assuré et si personne ne l'était. Les packages <code>margins</code> ou <code>marginaleffects</code> automatisent ce calcul sur ton ordinateur. Le faire à la main montre ce qu'il contient.</p>
+<div class="bloc" data-id="c8k"><div class="tete">Effets marginaux moyens, logit et probit</div><textarea class="code">em_moyens <- function(modele, densite) {
+  xb <- predict(modele, type = "link")                       # indice linéaire de chaque individu
+  em_age <- mean(densite(xb)) * coef(modele)["age"]          # dérivée moyenne pour l'âge
+  tous_oui <- transform(patients, assure = "Oui")
+  tous_non <- transform(patients, assure = "Non")
+  em_assure <- mean(predict(modele, tous_oui, type = "response") -
+                    predict(modele, tous_non, type = "response"))
+  round(c(age = unname(em_age), assureOui = em_assure), 4)
+}
+rbind(logit = em_moyens(logit, dlogis), probit = em_moyens(probit, dnorm))</textarea></div>
+<p>Les deux modèles donnent des effets marginaux presque identiques, ce qui est la règle. Un effet de -0,19 pour l'assurance se lit ainsi. En moyenne, être assuré est associé à une probabilité de renoncer plus faible de 19 points de pourcentage, toutes choses égales par ailleurs dans le modèle.</p>
+<h3>Le modèle de probabilité linéaire, des MCO sur une variable 0/1</h3>
+<p>Les moindres carrés ordinaires (MCO) s'appliquent aussi à une variable binaire. On parle alors de modèle de probabilité linéaire. Ses coefficients se lisent directement en points de probabilité, ce qui le rend apprécié en économie appliquée. Ses deux limites sont connues. Les probabilités prédites peuvent sortir de l'intervalle [0, 1], et les résidus sont hétéroscédastiques par construction, ce qui impose des écarts-types robustes.</p>
+<p>Le package <code>sandwich</code> calcule ces écarts-types robustes sur ton ordinateur. En R de base, la formule de White corrigée (HC1) s'écrit en quelques lignes avec l'algèbre matricielle, l'équivalent de l'option <code>vce(robust)</code> de Stata.</p>
+<div class="bloc" data-id="c8l"><div class="tete">MCO avec écarts-types robustes HC1</div><textarea class="code">mpl <- lm(renonce ~ assure + age + milieu, data = patients)   # MCO sur une variable 0/1
+
+X <- model.matrix(mpl)                 # matrice des variables explicatives
+e <- residuals(mpl)                    # résidus
+n <- nrow(X); k <- ncol(X)
+pain <- solve(crossprod(X))            # (X'X)^-1
+viande <- crossprod(X * e)             # somme des e_i^2 x_i x_i'
+V_hc1 <- pain %*% viande %*% pain * n / (n - k)
+
+resultats <- cbind(coef = coef(mpl),
+                   et_classique = sqrt(diag(vcov(mpl))),
+                   et_robuste = sqrt(diag(V_hc1)))
+round(resultats, 4)
+range(fitted(mpl))                     # les probabilités prédites restent-elles entre 0 et 1 ?</textarea></div>
+<h3>MCO, logit ou probit</h3>
+<p>Le choix dépend de la variable expliquée et de l'usage du modèle. Pour une variable continue, comme le logarithme de la dépense, les MCO s'imposent. Pour une variable binaire, les trois modèles conviennent et donnent en général des effets marginaux proches. Le logit offre les rapports de cotes, familiers en épidémiologie. Le probit se prête aux extensions économétriques (probit bivarié, modèles de sélection de Heckman). Les MCO donnent des coefficients lisibles immédiatement, au prix des limites rappelées plus haut.</p>
+<div class="bloc" data-id="c8m"><div class="tete">Les trois modèles côte à côte</div><textarea class="code">comparaison <- rbind(
+  MCO = c(coef(mpl)["age"], coef(mpl)["assureOui"]),
+  logit = em_moyens(logit, dlogis),
+  probit = em_moyens(probit, dnorm)
+)
+colnames(comparaison) <- c("age", "assure (Oui)")
+round(comparaison, 4)                  # effets en points de probabilité
+
+c(AIC_logit = AIC(logit), AIC_probit = AIC(probit))   # qualité d'ajustement comparée</textarea></div>
+<div class="note"><strong>La fonction en détail, glm().</strong> <code>glm(formule, family, data)</code> estime les modèles linéaires généralisés. <code>family = binomial</code> donne le logit, <code>binomial(link = "probit")</code> le probit, <code>poisson</code> un modèle de comptage pour le nombre de consultations. <code>predict(..., type = "link")</code> renvoie l'indice linéaire et <code>type = "response"</code> la probabilité ou l'espérance. <code>AIC()</code> compare l'ajustement de modèles estimés sur les mêmes données, la plus petite valeur étant préférée.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q8" data-ok="b"><p class="q">Une p-valeur de 0,001 dans un test du khi-deux signifie…</p><div class="rep"><button data-r="a">que l'écart entre les groupes est grand</button><button data-r="b">que l'écart observé serait très improbable si les variables étaient indépendantes</button><button data-r="c">que l'une des variables cause l'autre</button></div><p class="expl" hidden>La p-valeur ne mesure ni la taille de l'effet ni la causalité.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e8a" data-x="coef() renvoie tous les coefficients du modèle, et [&quot;age&quot;] sélectionne celui de l&#x27;âge par son nom." data-sol="m &lt;- lm(imc ~ age, data = patients)
+resultat &lt;- round(coef(m)[&quot;age&quot;], 4)"><div class="enonce"><h4><span>Exercice 8.1</span> La pente de l'IMC</h4><p>Estime la régression de l'IMC sur l'âge et range dans <code>resultat</code> le coefficient de l'âge, arrondi à quatre décimales. <code>coef(m)["age"]</code> extrait ce coefficient.</p></div><textarea class="code">m <-
+resultat <- </textarea><div class="indice" hidden>m <- lm(imc ~ age, data = patients), puis round(coef(m)["age"], 4).</div></div>
+<div class="bloc ex" data-id="e8b" data-x="Le résultat d&#x27;un test est une liste. $p.value en extrait la p-valeur, que l&#x27;on arrondit pour la lecture." data-sol="test &lt;- chisq.test(table(patients$sexe, patients$renonce))
+resultat &lt;- round(test$p.value, 3)"><div class="enonce"><h4><span>Exercice 8.2</span> Sexe et renoncement</h4><p>Teste l'indépendance entre <code>sexe</code> et <code>renonce</code> avec un khi-deux et range dans <code>resultat</code> la p-valeur arrondie à trois décimales. Le résultat d'un test est une liste, et <code>test$p.value</code> en extrait la p-valeur.</p></div><textarea class="code">test <-
+resultat <- </textarea><div class="indice" hidden>chisq.test(table(patients$sexe, patients$renonce)).</div></div>
+<div class="bloc ex" data-id="e8c" data-x="Le coefficient probit est négatif, signe d&#x27;une probabilité de renoncer plus faible chez les assurés. Sa valeur se lit sur l&#x27;échelle de la loi normale, pas en points de probabilité." data-sol="p &lt;- glm(renonce ~ assure + milieu, data = patients, family = binomial(link = &quot;probit&quot;))
+resultat &lt;- round(coef(p)[&quot;assureOui&quot;], 3)"><div class="enonce"><h4><span>Exercice 8.3</span> Un probit sur le renoncement</h4><p>Estime un probit du renoncement sur <code>assure</code> et <code>milieu</code>, puis range dans <code>resultat</code> le coefficient de <code>assureOui</code>, arrondi à trois décimales.</p></div><textarea class="code">p &lt;- glm(renonce ~ assure + milieu, data = patients, family = )
+resultat &lt;- </textarea><div class="indice" hidden>Le lien probit s'écrit binomial(link = "probit"). Le coefficient s'extrait avec coef(p)["assureOui"].</div></div>
+<div class="bloc ex" data-id="e8d" data-x="Dans le modèle de probabilité linéaire estimé par les MCO, le coefficient se lit directement en points de probabilité. Compare-le à l&#x27;effet marginal moyen du probit de l&#x27;exercice précédent." data-sol="mpl2 &lt;- lm(renonce ~ assure + milieu, data = patients)
+resultat &lt;- round(coef(mpl2)[&quot;assureOui&quot;], 3)"><div class="enonce"><h4><span>Exercice 8.4</span> Le même modèle par les MCO</h4><p>Estime le même modèle par les MCO avec <code>lm()</code> et range dans <code>resultat</code> le coefficient de <code>assureOui</code>, arrondi à trois décimales.</p></div><textarea class="code">mpl2 &lt;- 
+resultat &lt;- </textarea><div class="indice" hidden>lm(renonce ~ assure + milieu, data = patients), puis round(coef(mpl2)["assureOui"], 3).</div></div>
+
+</section>
+
+<!-- ===== Chapitre 9 ===== -->
+<section class="ch" id="ch9" data-titre="9. Fonctions, boucles">
+<div class="num">Chapitre 9</div>
+<h2>Écrire ses fonctions et répéter une tâche</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Ne plus copier-coller le même code trois fois.</p>
+<h3>Écrire une fonction</h3>
+<p>Une fonction se crée avec <code>function()</code>. Elle reçoit des arguments, exécute des instructions et renvoie la dernière valeur calculée. Une valeur par défaut rend un argument facultatif.</p>
+<div class="bloc" data-id="c9a"><div class="tete">function()</div><textarea class="code">pourcentage <- function(x, decimales = 1) {
+  # Proportion de TRUE (ou de 1) dans x, en pourcentage
+  round(100 * mean(x, na.rm = TRUE), decimales)
+}
+pourcentage(patients$renonce)
+pourcentage(patients$age >= 60, decimales = 2)</textarea></div>
+<p>Une fonction plus utile rassemble plusieurs statistiques pour une variable. Elle renvoie un vecteur nommé.</p>
+<div class="bloc" data-id="c9b"><div class="tete">Une fonction de description</div><textarea class="code">decrire <- function(x) {
+  c(n = sum(!is.na(x)),
+    moyenne = round(mean(x, na.rm = TRUE), 1),
+    ecart_type = round(sd(x, na.rm = TRUE), 1),
+    mediane = median(x, na.rm = TRUE))
+}
+decrire(patients$age)
+decrire(patients$imc)</textarea></div>
+<h3>Appliquer à plusieurs colonnes</h3>
+<p><code>sapply()</code> applique une fonction à chaque élément d'une liste ou à chaque colonne d'un data frame. Le résultat est un tableau prêt à être lu.</p>
+<div class="bloc" data-id="c9c"><div class="tete">sapply()</div><textarea class="code">sapply(patients[, c("age", "consultations", "depense", "imc")], decrire)</textarea></div>
+<h3>La boucle for</h3>
+<p>Une boucle répète un bloc pour chaque valeur d'un vecteur. En R, on la réserve aux tâches qui ne se vectorisent pas, comme produire un résultat par région et l'afficher.</p>
+<div class="bloc" data-id="c9d"><div class="tete">for</div><textarea class="code">for (r in levels(factor(patients$region))) {
+  sous <- patients[patients$region == r, ]
+  cat(r, "-", nrow(sous), "patients, renoncement", pourcentage(sous$renonce), "%\n")
+}</textarea></div>
+<h3>Les conditions</h3>
+<p><code>if</code> exécute un bloc seulement quand une condition est vraie, <code>else</code> prévoit l'autre cas. Placée dans une fonction, une condition permet de refuser une entrée incorrecte avec un message clair.</p>
+<div class="bloc" data-id="c9e"><div class="tete">if et else</div><textarea class="code">statut_imc <- function(imc) {
+  if (is.na(imc)) {
+    "inconnu"
+  } else if (imc >= 30) {
+    "obésité"
+  } else {
+    "pas d'obésité"
+  }
+}
+statut_imc(32.4)
+statut_imc(NA)</textarea></div>
+<h3>Renvoyer plusieurs résultats</h3>
+<p>Une fonction ne renvoie qu'un objet. Pour rendre plusieurs résultats de natures différentes, on les range dans une liste. L'utilisateur récupère ensuite chaque élément par son nom.</p>
+<div class="bloc" data-id="c9f"><div class="tete">Une liste en sortie</div><textarea class="code">profil_groupe <- function(base, groupe) {
+  sous <- base[base$region == groupe, ]
+  list(region = groupe,
+       effectif = nrow(sous),
+       age_moyen = round(mean(sous$age), 1),
+       taux_renonce = round(mean(sous$renonce), 3))
+}
+res <- profil_groupe(patients, "Kara")
+res$effectif
+str(res)</textarea></div>
+<h3>Appliquer une fonction à une liste avec lapply()</h3>
+<p><code>lapply()</code> applique une fonction à chaque élément d'une liste ou d'un vecteur et renvoie une liste. Combinée à <code>do.call(rbind, ...)</code>, elle produit un tableau, ici le profil des six régions en trois lignes de code, sans boucle explicite.</p>
+<div class="bloc" data-id="c9g"><div class="tete">lapply()</div><textarea class="code">regions <- levels(factor(patients$region))
+profils <- lapply(regions, function(r) as.data.frame(profil_groupe(patients, r)))
+do.call(rbind, profils)</textarea></div>
+<h3>La boucle while</h3>
+<p><code>while</code> répète un bloc tant qu'une condition reste vraie. On s'en sert quand on ne connaît pas à l'avance le nombre de tours, par exemple pour savoir après combien d'années un coût qui augmente de 8 % par an aura doublé.</p>
+<div class="bloc" data-id="c9h"><div class="tete">while</div><textarea class="code">cout <- 10000
+annees <- 0
+while (cout < 20000) {
+  cout <- cout * 1.08
+  annees <- annees + 1
+}
+annees
+round(cout)</textarea></div>
+<h3>Prévoir les erreurs avec tryCatch()</h3>
+<p>Dans une boucle sur des dizaines de fichiers ou de régions, une seule erreur arrête tout. <code>tryCatch()</code> intercepte l'erreur, exécute un plan de secours et laisse la boucle continuer. Le message d'erreur reste disponible pour comprendre ce qui s'est passé.</p>
+<div class="bloc" data-id="c9i"><div class="tete">tryCatch()</div><textarea class="code">valeurs <- list(25, "abc", 49)
+for (v in valeurs) {
+  res <- tryCatch(sqrt(v), error = function(e) {
+    cat("Problème avec", v, "-", conditionMessage(e), "\n")
+    NA
+  })
+  print(res)
+}</textarea></div>
+<div class="note"><strong>La fonction en détail, sapply().</strong> <code>sapply(X, FUN)</code> fonctionne comme <code>lapply()</code> mais simplifie le résultat quand c'est possible, en vecteur si chaque appel renvoie un nombre, en matrice si chaque appel renvoie un vecteur de même longueur. <code>vapply()</code> fait la même chose en vérifiant le type du résultat, ce qui rend le code plus sûr dans un script destiné à durer.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q9" data-ok="b"><p class="q">Que renvoie une fonction R quand il n'y a pas de return() ?</p><div class="rep"><button data-r="a">Rien</button><button data-r="b">La dernière valeur calculée</button><button data-r="c">La première ligne</button></div><p class="expl" hidden>Sans return(), la fonction renvoie la valeur de sa dernière expression.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e9a" data-x="La fonction calcule l&#x27;écart-type rapporté à la moyenne. Ce coefficient de variation compare la dispersion de variables d&#x27;unités différentes." data-sol="cv &lt;- function(x) {
+  round(sd(x, na.rm = TRUE) / mean(x, na.rm = TRUE), 2)
+}
+resultat &lt;- cv(patients$depense)"><div class="enonce"><h4><span>Exercice 9.1</span> Le coefficient de variation</h4><p>Écris une fonction <code>cv()</code> qui renvoie l'écart-type divisé par la moyenne, sans les NA, arrondi à deux décimales. Range dans <code>resultat</code> le coefficient de variation de la dépense.</p></div><textarea class="code">cv <- function(x) {
+
+}
+resultat <- cv(patients$depense)</textarea><div class="indice" hidden>Dans la fonction, round(sd(x, na.rm = TRUE) / mean(x, na.rm = TRUE), 2).</div></div>
+</section>
+
+<!-- ===== Chapitre 10 ===== -->
+<section class="ch" id="ch10" data-titre="10. Les dates">
+<div class="num">Chapitre 10</div>
+<h2>Travailler avec des dates</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Lire une date, en extraire le mois, calculer un délai, compter par période.</p>
+<h3>Une date est un nombre déguisé</h3>
+<p>R range une date dans la classe <code>Date</code>. Derrière l'affichage, c'est un nombre de jours compté depuis le 1er janvier 1970. C'est pour cela qu'on peut soustraire deux dates ou ajouter 30 jours à une date sans fonction particulière.</p>
+<div class="bloc" data-id="c10a"><div class="tete">as.Date()</div><textarea class="code">entree <- as.Date("2026-03-14")      # format année-mois-jour
+sortie <- as.Date("2026-03-21")
+class(entree)
+sortie - entree                        # durée du séjour
+as.numeric(sortie - entree)            # la même durée, en nombre simple
+entree + 30                            # date de la visite de contrôle
+as.numeric(entree)                     # jours écoulés depuis le 01/01/1970</textarea></div>
+<h3>Lire les dates écrites à la française</h3>
+<p>Les fichiers français écrivent souvent les dates sous la forme jour/mois/année. L'argument <code>format</code> indique à R comment lire le texte. <code>%d</code> désigne le jour, <code>%m</code> le mois en chiffres, <code>%Y</code> l'année sur quatre chiffres et <code>%y</code> sur deux.</p>
+<div class="bloc" data-id="c10b"><div class="tete">format de lecture</div><textarea class="code">naissances <- c("05/11/1958", "23/02/1990", "30/07/2001")
+dates_naiss <- as.Date(naissances, format = "%d/%m/%Y")
+dates_naiss
+as.Date("14.03.26", format = "%d.%m.%y")
+as.Date("31/02/2026", format = "%d/%m/%Y")   # date impossible, donc NA</textarea></div>
+<div class="note"><strong>Une date mal lue ne prévient pas.</strong> Un format qui ne correspond pas au texte donne <code>NA</code>, sans message d'erreur. Après chaque conversion, compte les <code>NA</code> avec <code>sum(is.na(...))</code>.</div>
+<h3>Extraire une partie de la date</h3>
+<p><code>format()</code> fait le chemin inverse. Il transforme une date en texte selon un modèle, ce qui permet d'en extraire l'année, le mois ou le numéro de semaine. <code>%U</code> donne la semaine de l'année et <code>%j</code> le jour de l'année.</p>
+<div class="bloc" data-id="c10c"><div class="tete">format() sur les consultations</div><textarea class="code">head(patients$date_consult)
+patients$mois <- format(patients$date_consult, "%m")
+patients$trimestre <- paste0("T", (as.numeric(patients$mois) - 1) %/% 3 + 1)
+table(patients$trimestre)
+format(as.Date("2026-12-27"), "%d/%m/%Y")   # affichage à la française
+format(as.Date("2026-12-27"), "%j")         # jour de l'année</textarea></div>
+<h3>Compter par période</h3>
+<p>Une série de consultations se résume souvent par mois. <code>table()</code> appliqué au mois donne directement le nombre de consultations mensuelles, et un graphique en barres montre la saisonnalité, ici absente puisque les dates sont tirées au hasard.</p>
+<div class="bloc" data-id="c10d" data-plot="1"><div class="tete">Consultations par mois</div><textarea class="code">par_mois <- table(patients$mois)
+par_mois
+barplot(par_mois, col = "#0b1f4b", names.arg = c("Janv", "Févr", "Mars", "Avr", "Mai", "Juin",
+                      "Juil", "Août", "Sept", "Oct", "Nov", "Déc"),
+        main = "Dernière consultation par mois (2026)", ylab = "Patients")</textarea></div>
+<h3>Calculer un âge ou un délai</h3>
+<p>Un délai en jours se convertit en années en divisant par 365,25, qui tient compte des années bissextiles. <code>difftime()</code> exprime aussi un écart en semaines. <code>seq()</code> fabrique une suite de dates, utile pour un calendrier de suivi.</p>
+<div class="bloc" data-id="c10e"><div class="tete">Âge, délai, calendrier</div><textarea class="code">date_ref <- as.Date("2026-12-31")
+age_exact <- as.numeric(date_ref - dates_naiss) / 365.25
+floor(age_exact)                                  # âge révolu
+
+patients$delai <- as.numeric(date_ref - patients$date_consult)
+summary(patients$delai)                           # jours depuis la dernière consultation
+
+difftime(as.Date("2026-06-01"), as.Date("2026-03-14"), units = "weeks")
+seq(as.Date("2027-01-15"), by = "month", length.out = 6)   # six rendez-vous mensuels</textarea></div>
+<div class="note"><strong>Sur ton ordinateur.</strong> Le package <code>lubridate</code> simplifie ces opérations, avec <code>dmy("14/03/2026")</code> pour lire une date française, <code>month()</code>, <code>year()</code> ou <code>interval()</code>. Les fonctions de R de base vues ici suffisent pourtant pour la plupart des analyses.</div>
+<h3>Les jours de la semaine</h3>
+<p><code>format(date, "%u")</code> donne le numéro du jour, de 1 pour lundi à 7 pour dimanche. Ce numéro ne dépend pas de la langue de l'ordinateur, contrairement à <code>weekdays()</code>, qui écrit les noms dans la langue du système. Avec un vecteur de libellés français, on obtient un affichage indépendant de la configuration.</p>
+<div class="bloc" data-id="c10f"><div class="tete">Jour de la semaine</div><textarea class="code">jours_fr <- c("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
+num_jour <- as.numeric(format(patients$date_consult, "%u"))
+patients$jour <- factor(jours_fr[num_jour], levels = jours_fr)
+table(patients$jour)</textarea></div>
+<h3>Dates et heures</h3>
+<p>Une date accompagnée d'une heure appartient à la classe <code>POSIXct</code>. On la crée avec <code>as.POSIXct()</code>, en précisant le fuseau horaire avec <code>tz</code>. La différence entre deux instants s'exprime en minutes ou en heures avec <code>difftime()</code>, utile pour mesurer un temps d'attente aux urgences.</p>
+<div class="bloc" data-id="c10g"><div class="tete">as.POSIXct() et difftime()</div><textarea class="code">arrivee <- as.POSIXct("2026-03-14 08:42", tz = "Africa/Lome")
+prise_en_charge <- as.POSIXct("2026-03-14 11:05", tz = "Africa/Lome")
+difftime(prise_en_charge, arrivee, units = "mins")
+difftime(prise_en_charge, arrivee, units = "hours")
+format(arrivee, "%H:%M")                 # extraire l'heure</textarea></div>
+<h3>Regrouper par semaine ou par mois</h3>
+<p><code>cut()</code> fonctionne aussi sur les dates. Avec <code>breaks = "month"</code> ou <code>breaks = "week"</code>, il range chaque date dans sa période, prêt pour un comptage. C'est le point de départ de toute courbe épidémique.</p>
+<div class="bloc" data-id="c10h"><div class="tete">cut() sur des dates</div><textarea class="code">par_semaine <- table(cut(patients$date_consult, breaks = "week"))
+head(par_semaine, 6)
+length(par_semaine)                      # nombre de semaines couvertes
+par_mois <- table(cut(patients$date_consult, breaks = "month"))
+par_mois</textarea></div>
+<div class="note"><strong>La fonction en détail, format() pour les dates.</strong> Les codes les plus utiles sont <code>%d</code> (jour), <code>%m</code> (mois en chiffres), <code>%Y</code> (année sur quatre chiffres), <code>%y</code> (sur deux), <code>%j</code> (jour de l'année), <code>%u</code> (jour de la semaine en chiffre), <code>%U</code> (semaine de l'année), <code>%H</code> et <code>%M</code> (heure et minutes). Les mêmes codes servent à lire une date avec <code>as.Date(..., format = )</code> et à l'écrire avec <code>format()</code>.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q10" data-ok="b"><p class="q">Que donne as.Date("31/02/2026", format = "%d/%m/%Y") ?</p><div class="rep"><button data-r="a">Le 3 mars 2026</button><button data-r="b">NA</button><button data-r="c">Une erreur</button></div><p class="expl" hidden>Le 31 février n'existe pas. R renvoie NA sans prévenir, d'où l'intérêt de compter les NA après conversion.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e10a" data-x="Le format &quot;%d/%m/%Y&quot; lit les dates à la française. La différence entre deux dates donne une durée, qu&#x27;as.numeric() transforme en nombre de jours." data-sol="d &lt;- as.Date(c(&quot;12/01/2026&quot;, &quot;03/02/2026&quot;, &quot;27/02/2026&quot;), format = &quot;%d/%m/%Y&quot;)
+resultat &lt;- as.numeric(max(d) - min(d))"><div class="enonce"><h4><span>Exercice 10.1</span> L'écart entre deux visites</h4><p>Un patient a consulté le 12/01/2026, le 03/02/2026 et le 27/02/2026. Convertis ces dates, puis range dans <code>resultat</code> le nombre de jours entre la première et la dernière visite, sous forme de nombre simple.</p></div><textarea class="code">d <- as.Date(c("12/01/2026", "03/02/2026", "27/02/2026"), format = )
+resultat <- </textarea><div class="indice" hidden>Le format est "%d/%m/%Y". Ensuite as.numeric(max(d) - min(d)).</div></div>
+<div class="bloc ex" data-id="e10b" data-x="format(..., &quot;%m&quot;) extrait le mois sous forme de texte, de &quot;01&quot; à &quot;12&quot;. La comparaison avec &quot;12&quot; donne des TRUE que sum() compte." data-sol="resultat &lt;- sum(format(patients$date_consult, &quot;%m&quot;) == &quot;12&quot;)"><div class="enonce"><h4><span>Exercice 10.2</span> Les consultations de décembre</h4><p>Range dans <code>resultat</code> le nombre de patients dont la dernière consultation a eu lieu en décembre.</p></div><textarea class="code">resultat <- </textarea><div class="indice" hidden>format(patients$date_consult, "%m") donne le mois en texte, "01" à "12".</div></div>
+</section>
+
+<!-- ===== Chapitre 11 ===== -->
+<section class="ch" id="ch11" data-titre="11. Le tableau 1">
+<div class="num">Chapitre 11</div>
+<h2>Construire le tableau descriptif d'un article</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Le « tableau 1 » qui ouvre presque tous les articles de santé, fabriqué pas à pas.</p>
+<p>Un article empirique commence par décrire son échantillon. Les variables numériques y figurent sous forme de moyenne et d'écart-type (ou de médiane et d'écart interquartile si elles sont asymétriques), les variables qualitatives sous forme d'effectif et de pourcentage, souvent pour deux groupes à comparer. Ce chapitre construit ce tableau avec les outils déjà vus, puis l'automatise avec une fonction.</p>
+<h3>Une ligne pour une variable numérique</h3>
+<p><code>sprintf()</code> assemble des nombres et du texte selon un modèle. <code>%.1f</code> affiche un nombre avec une décimale. On obtient la cellule « moyenne (écart-type) » prête à recopier.</p>
+<div class="bloc" data-id="c11a"><div class="tete">moyenne (écart-type)</div><textarea class="code">m <- mean(patients$age)
+s <- sd(patients$age)
+sprintf("%.1f (%.1f)", m, s)
+
+# Par groupe d'assurance
+tapply(patients$age, patients$assure, function(x) sprintf("%.1f (%.1f)", mean(x), sd(x)))
+
+# Pour une variable asymétrique, médiane [Q1 ; Q3]
+q <- quantile(patients$depense, c(0.25, 0.5, 0.75))
+sprintf("%.0f [%.0f ; %.0f]", q[2], q[1], q[3])</textarea></div>
+<h3>Des lignes pour une variable qualitative</h3>
+<div class="bloc" data-id="c11b"><div class="tete">n (%)</div><textarea class="code">tab <- table(patients$milieu, patients$assure)
+pct <- prop.table(tab, margin = 2) * 100           # % par colonne, donc par groupe
+cellules <- matrix(sprintf("%d (%.1f)", tab, pct), nrow = nrow(tab),
+                   dimnames = dimnames(tab))
+cellules</textarea></div>
+<h3>Une fonction qui fait tout le tableau</h3>
+<p>La fonction ci-dessous parcourt une liste de variables. Elle choisit la bonne présentation selon le type, ajoute la p-valeur du test adapté (Student pour une variable numérique, khi-deux pour une variable qualitative) et renvoie un data frame. On peut ensuite l'exporter en CSV et le coller dans Word.</p>
+<div class="bloc" data-id="c11c"><div class="tete">tableau1()</div><textarea class="code">tableau1 <- function(base, variables, groupe) {
+  g <- factor(base[[groupe]])
+  lignes <- list()
+  for (v in variables) {
+    x <- base[[v]]
+    if (is.numeric(x)) {
+      cel <- tapply(x, g, function(z) sprintf("%.1f (%.1f)", mean(z, na.rm = TRUE), sd(z, na.rm = TRUE)))
+      p <- t.test(x ~ g)$p.value
+      lignes[[v]] <- data.frame(variable = paste(v, "moy. (é.-t.)"), t(cel), p = sprintf("%.3f", p), check.names = FALSE)
+    } else {
+      tab <- table(x, g)
+      pct <- prop.table(tab, 2) * 100
+      cel <- matrix(sprintf("%d (%.1f)", tab, pct), nrow = nrow(tab), dimnames = dimnames(tab))
+      p <- chisq.test(tab)$p.value
+      bloc <- data.frame(variable = paste0("  ", rownames(tab)), cel, p = "", check.names = FALSE)
+      tete <- data.frame(variable = paste(v, "n (%)"), t(setNames(rep("", nlevels(g)), levels(g))), p = sprintf("%.3f", p), check.names = FALSE)
+      lignes[[v]] <- rbind(tete, bloc)
+    }
+  }
+  res <- do.call(rbind, lignes)
+  rownames(res) <- NULL
+  res
+}
+
+t1 <- tableau1(patients, c("age", "sexe", "milieu", "consultations", "imc"), groupe = "assure")
+print(t1, right = FALSE)</textarea></div>
+<p>Avant de lire les p-valeurs, regarde les écarts eux-mêmes. Dans un tableau descriptif, le but est surtout de montrer à quoi ressemblent les groupes. Une p-valeur faible sur une différence d'un demi-point n'a pas forcément d'intérêt pratique.</p>
+<div class="bloc" data-id="c11d"><div class="tete">Exporter le tableau</div><textarea class="code">write.csv2(t1, "tableau1.csv", row.names = FALSE)   # point-virgule, lisible par Excel en français
+readLines("tableau1.csv", n = 4)</textarea></div>
+<div class="note"><strong>Sur ton ordinateur.</strong> Les packages <code>gtsummary</code> et <code>tableone</code> produisent ce tableau en une ligne, avec <code>tbl_summary(patients, by = assure)</code> ou <code>CreateTableOne(data = patients, strata = "assure")</code>. Savoir le construire à la main aide à comprendre ce qu'ils calculent et à vérifier leurs choix par défaut.</div>
+<h3>Choisir entre moyenne et médiane</h3>
+<p>Une variable asymétrique se résume mieux par sa médiane et son écart interquartile. La fonction ci-dessous choisit automatiquement le format selon un critère simple, l'écart entre moyenne et médiane rapporté à l'écart-type. Ce critère n'est qu'un repère, l'œil sur l'histogramme reste le meilleur juge.</p>
+<div class="bloc" data-id="c11e"><div class="tete">Une cellule adaptée à la forme</div><textarea class="code">cellule <- function(x) {
+  x <- x[!is.na(x)]
+  asymetrie <- abs(mean(x) - median(x)) / sd(x)
+  if (asymetrie > 0.1) {
+    q <- quantile(x, c(0.25, 0.5, 0.75))
+    sprintf("%.0f [%.0f ; %.0f]", q[2], q[1], q[3])
+  } else {
+    sprintf("%.1f (%.1f)", mean(x), sd(x))
+  }
+}
+cellule(patients$age)       # symétrique, moyenne (écart-type)
+cellule(patients$depense)   # asymétrique, médiane [Q1 ; Q3]</textarea></div>
+<h3>Ajouter une colonne pour l'ensemble</h3>
+<p>Un tableau 1 présente souvent l'échantillon entier à côté des groupes comparés. On calcule la colonne « Ensemble » avec la même fonction, sans découpage, puis on l'accole au tableau.</p>
+<div class="bloc" data-id="c11f"><div class="tete">Colonne Ensemble</div><textarea class="code">vars <- c("age", "imc", "depense")
+par_groupe <- sapply(vars, function(v) tapply(patients[[v]], patients$assure, cellule))
+ensemble <- sapply(vars, function(v) cellule(patients[[v]]))
+t(rbind(par_groupe, Ensemble = ensemble))</textarea></div>
+<h3>Présenter les p-valeurs</h3>
+<p>Les revues demandent rarement plus de trois décimales, et une p-valeur très petite s'écrit « &lt; 0,001 » plutôt que 2,3e-08. <code>format.pval()</code> fait cette mise en forme, avec l'argument <code>eps</code> pour le seuil en dessous duquel on affiche une inégalité.</p>
+<div class="bloc" data-id="c11g"><div class="tete">format.pval()</div><textarea class="code">p <- c(0.2345, 0.0412, 0.00031, 2.3e-08)
+format.pval(p, digits = 2, eps = 0.001)
+format.pval(chisq.test(table(patients$assure, patients$renonce))$p.value, eps = 0.001)</textarea></div>
+<div class="note"><strong>La fonction en détail, sprintf().</strong> <code>sprintf(modèle, valeurs)</code> insère des valeurs dans un texte. <code>%d</code> attend un entier, <code>%f</code> un nombre décimal, <code>%.2f</code> un nombre à deux décimales, <code>%s</code> du texte et <code>%%</code> écrit le signe pourcent. <code>sprintf("%.1f %%", 27.43)</code> donne « 27.4 % ». La virgule décimale française s'obtient ensuite avec <code>gsub(".", ",", texte, fixed = TRUE)</code>.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q11" data-ok="b"><p class="q">Pour une dépense de santé très asymétrique, quel résumé préférer dans le tableau 1 ?</p><div class="rep"><button data-r="a">Moyenne (écart-type)</button><button data-r="b">Médiane [Q1 ; Q3]</button><button data-r="c">Minimum et maximum</button></div><p class="expl" hidden>Quelques très grosses dépenses tirent la moyenne vers le haut. La médiane et les quartiles décrivent mieux la distribution.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e11a" data-x="sprintf() insère la moyenne et l&#x27;écart-type dans le modèle &quot;%.1f (%.1f)&quot;, avec une décimale chacun." data-sol="resultat &lt;- sprintf(&quot;%.1f (%.1f)&quot;, mean(patients$imc, na.rm = TRUE), sd(patients$imc, na.rm = TRUE))"><div class="enonce"><h4><span>Exercice 11.1</span> La cellule de l'IMC</h4><p>Range dans <code>resultat</code> le texte « moyenne (écart-type) » de l'IMC, avec une décimale, sans les valeurs manquantes. Le résultat doit ressembler à <code>"23.5 (3.9)"</code>.</p></div><textarea class="code">resultat <- sprintf("%.1f (%.1f)", , )</textarea><div class="indice" hidden>mean(patients$imc, na.rm = TRUE) et sd(patients$imc, na.rm = TRUE).</div></div>
+<div class="bloc ex" data-id="e11b" data-x="tableau1() produit une ligne pour l&#x27;âge, puis une ligne de titre et une ligne par modalité pour l&#x27;assurance, soit quatre lignes." data-sol="t_ex &lt;- tableau1(patients, c(&quot;age&quot;, &quot;assure&quot;), groupe = &quot;sexe&quot;)
+resultat &lt;- nrow(t_ex)"><div class="enonce"><h4><span>Exercice 11.2</span> Un tableau selon le sexe</h4><p>Utilise <code>tableau1()</code> pour décrire <code>age</code> et <code>assure</code> selon le <code>sexe</code>. Range le tableau dans <code>t_ex</code>, puis son nombre de lignes dans <code>resultat</code>. Exécute d'abord le bloc qui définit la fonction.</p></div><textarea class="code">t_ex <- 
+resultat <- nrow(t_ex)</textarea><div class="indice" hidden>tableau1(patients, c("age", "assure"), groupe = "sexe").</div></div>
+</section>
+
+<!-- ===== Chapitre 12 ===== -->
+<section class="ch" id="ch12" data-titre="12. Ses données, son ordinateur">
+<div class="num">Chapitre 12</div>
+<h2>Travailler avec ses propres données</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Importer, exporter, et découvrir le tidyverse sur son ordinateur.</p>
+<h3>Importer un fichier</h3>
+<p>Sur ton ordinateur, les données viennent d'un fichier. Le format CSV se lit avec <code>read.csv()</code>, sans package. Les fichiers Excel, Stata, SPSS ou SAS demandent un package, à installer une seule fois avec <code>install.packages()</code> puis à charger à chaque session avec <code>library()</code>.</p>
+<table class="stack"><thead><tr><th>Format</th><th>Package</th><th>Fonction</th></tr></thead><tbody>
+<tr><td>CSV avec virgule</td><td>aucun</td><td><code>read.csv("fichier.csv")</code></td></tr>
+<tr><td>CSV avec point-virgule (Excel français)</td><td>aucun</td><td><code>read.csv2("fichier.csv")</code></td></tr>
+<tr><td>Excel</td><td>readxl</td><td><code>read_excel("fichier.xlsx", sheet = 1)</code></td></tr>
+<tr><td>Stata (.dta)</td><td>haven</td><td><code>read_dta("fichier.dta")</code></td></tr>
+<tr><td>SPSS, SAS</td><td>haven</td><td><code>read_sav()</code>, <code>read_sas()</code></td></tr>
+</tbody></table>
+<p>Ce bloc s'exécute ici. Il écrit la base dans un fichier CSV du système de fichiers de la page, puis le relit, exactement comme sur un ordinateur.</p>
+<div class="bloc" data-id="c12a"><div class="tete">Écrire puis relire un CSV</div><textarea class="code">write.csv(patients[, 1:10], "patients.csv", row.names = FALSE)
+file.exists("patients.csv")
+relue <- read.csv("patients.csv")
+dim(relue)
+str(relue)</textarea></div>
+<h3>Un fichier mal rangé</h3>
+<p>Les fichiers réels ont des défauts. Des lignes de titre avant les données, des en-têtes absents, des valeurs manquantes écrites « NSP » ou « -99 ». Trois arguments de <code>read.csv()</code> règlent la plupart des cas. <code>skip</code> saute des lignes, <code>header = FALSE</code> signale l'absence d'en-tête avec <code>col.names</code> pour nommer les colonnes, et <code>na.strings</code> liste les valeurs à lire comme <code>NA</code>.</p>
+<div class="bloc" data-id="c12b"><div class="tete">skip, header, na.strings</div><textarea class="code">writeLines(c("Enquête ménages, extraction du 12/03/2026",
+             "Source fictive",
+             "id;age;region;depense",
+             "1;34;Kara;12500",
+             "2;NSP;Lomé;-99",
+             "3;58;Savanes;4000"), "brut.csv")
+readLines("brut.csv")                       # le fichier tel qu'il est
+
+propre <- read.csv2("brut.csv", skip = 2, na.strings = c("NSP", "-99"))
+propre
+str(propre)                                 # age et depense sont bien numériques</textarea></div>
+<p>Sans <code>na.strings</code>, la colonne <code>age</code> aurait été lue comme du texte à cause du « NSP », et la dépense de -99 serait entrée dans les moyennes. <code>str()</code> juste après l'import permet de le voir tout de suite.</p>
+<div class="note"><strong>Le répertoire de travail.</strong> Sur ton ordinateur, R cherche les fichiers dans son répertoire de travail, affiché par <code>getwd()</code>. Le plus simple est de créer un projet RStudio (menu File, New Project) dans le dossier de tes données. Les chemins deviennent alors courts et ton script fonctionne sur une autre machine.</div>
+<h3>Du R de base au tidyverse</h3>
+<p>Le tidyverse rassemble des packages (dplyr, ggplot2, readr, tidyr) qui partagent une même logique. On enchaîne les étapes avec le pipe <code>|&gt;</code>, qui passe le résultat d'une ligne à la suivante. Ces packages ne se chargent pas dans cette page. Le tableau montre les équivalences avec ce que tu as appris, à essayer dans RStudio.</p>
+<table class="stack"><thead><tr><th>Tâche</th><th>R de base (cet atelier)</th><th>dplyr</th></tr></thead><tbody>
+<tr><td>Filtrer</td><td><code>subset(patients, age &gt;= 65)</code></td><td><code>filter(patients, age &gt;= 65)</code></td></tr>
+<tr><td>Choisir des colonnes</td><td><code>patients[, c("id", "age")]</code></td><td><code>select(patients, id, age)</code></td></tr>
+<tr><td>Créer une colonne</td><td><code>patients$x &lt;- ...</code></td><td><code>mutate(patients, x = ...)</code></td></tr>
+<tr><td>Trier</td><td><code>patients[order(-patients$depense), ]</code></td><td><code>arrange(patients, desc(depense))</code></td></tr>
+<tr><td>Résumer par groupe</td><td><code>aggregate(depense ~ region, patients, mean)</code></td><td><code>group_by(region) |&gt; summarise(m = mean(depense))</code></td></tr>
+</tbody></table>
+<p>Le même traitement, écrit des deux façons. La version dplyr se lit de haut en bas comme une recette.</p>
+<pre class="sortie fixe" style="display:block;border:1px solid var(--line);border-radius:12px"># R de base
+seniors <- subset(patients, age >= 60)
+aggregate(depense ~ region, data = seniors, FUN = mean)
+
+# dplyr, sur ton ordinateur
+library(dplyr)
+patients |>
+  filter(age >= 60) |>
+  group_by(region) |>
+  summarise(depense_moyenne = mean(depense))
+
+# ggplot2, sur ton ordinateur
+library(ggplot2)
+ggplot(patients, aes(x = age, y = imc)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm")</pre>
+<h3>De bonnes habitudes</h3>
+<p>Écris ton code dans un script (fichier .R) plutôt que dans la console, pour pouvoir le relancer du début. Commente ce que fait chaque bloc. Ne modifie jamais le fichier de données brut, crée plutôt une version nettoyée par le code. Un script qui part du fichier brut et arrive aux tableaux du rapport, c'est une analyse reproductible.</p>
+<h3>Sauvegarder un objet R tel quel</h3>
+<p>Un CSV perd les types, les facteurs et leurs niveaux, les dates. Le format propre à R, <code>.rds</code>, conserve l'objet exactement. <code>saveRDS()</code> l'écrit et <code>readRDS()</code> le relit. C'est le bon format pour passer une base nettoyée d'un script de préparation à un script d'analyse.</p>
+<div class="bloc" data-id="c12c"><div class="tete">saveRDS() et readRDS()</div><textarea class="code">saveRDS(patients, "patients_propre.rds")
+relu <- readRDS("patients_propre.rds")
+identical(patients, relu)              # exactement le même objet
+class(relu$date_consult)               # la date reste une date
+levels(relu$region)                    # l'ordre des régions est conservé</textarea></div>
+<h3>Lire un fichier texte délimité</h3>
+<p>Certains fichiers utilisent la tabulation ou la barre verticale comme séparateur. <code>read.table()</code> lit tous ces formats, avec l'argument <code>sep</code> pour le séparateur et <code>header</code> pour la présence d'une ligne de titres. <code>read.delim()</code> est un raccourci pour la tabulation.</p>
+<div class="bloc" data-id="c12d"><div class="tete">read.table() et sep</div><textarea class="code">writeLines(c("id|region|depense", "1|Kara|3500", "2|Savanes|0"), "barres.txt")
+read.table("barres.txt", sep = "|", header = TRUE)</textarea></div>
+<h3>Organiser un projet d'analyse</h3>
+<p>Un projet bien rangé se reprend facilement. Une organisation simple suffit. Un dossier <code>donnees_brutes</code> que l'on ne modifie jamais, un dossier <code>donnees_propres</code> rempli par les scripts, un dossier <code>scripts</code> numérotés dans l'ordre d'exécution (<code>01_import.R</code>, <code>02_nettoyage.R</code>, <code>03_analyses.R</code>) et un dossier <code>resultats</code> pour les tableaux et graphiques.</p>
+<p>Chaque script commence par charger ses packages et lire ce dont il a besoin, puis se termine en écrivant ses résultats. Ainsi, un collègue peut relancer toute l'analyse dans l'ordre, sans deviner quelle manipulation a été faite à la main.</p>
+<h3>Garder la trace de son environnement</h3>
+<p>Un résultat dépend des données, du code, mais aussi des versions de R et des packages. <code>sessionInfo()</code> affiche ces versions. Le copier à la fin d'un rapport, ou dans un fichier texte, permet de retrouver les conditions exactes d'une analyse. <code>set.seed()</code> fixe les tirages aléatoires, indispensable pour un bootstrap ou une imputation reproductible.</p>
+<div class="bloc" data-id="c12e"><div class="tete">sessionInfo() et set.seed()</div><textarea class="code">R.version.string
+set.seed(2027); sample(1:100, 3)
+set.seed(2027); sample(1:100, 3)      # même graine, même tirage</textarea></div>
+<div class="note"><strong>La fonction en détail, read.csv().</strong> Les arguments à connaître sont <code>file</code> (le chemin), <code>header</code> (présence des titres), <code>sep</code> (séparateur), <code>dec</code> (marque décimale), <code>skip</code> (lignes à sauter), <code>na.strings</code> (valeurs à lire comme manquantes), <code>encoding</code> ou <code>fileEncoding</code> (pour les accents, souvent <code>"UTF-8"</code> ou <code>"latin1"</code>) et <code>stringsAsFactors</code> (texte lu comme facteur ou non). Des accents mal affichés après l'import signalent presque toujours un problème d'encodage.</div>
+
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="q12" data-ok="b"><p class="q">Un fichier CSV écrit par Excel en français utilise le point-virgule. Quelle fonction le lit directement ?</p><div class="rep"><button data-r="a">read.csv()</button><button data-r="b">read.csv2()</button><button data-r="c">read.table()</button></div><p class="expl" hidden>read.csv2() attend le point-virgule comme séparateur et la virgule comme marque décimale.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="e12a" data-x="write.csv() écrit le fichier, read.csv() le relit, et nrow() compte les lignes relues. On vérifie ainsi que l&#x27;export n&#x27;a rien perdu." data-sol="write.csv(subset(patients, region == &quot;Savanes&quot;), &quot;savanes.csv&quot;, row.names = FALSE)
+resultat &lt;- nrow(read.csv(&quot;savanes.csv&quot;))"><div class="enonce"><h4><span>Exercice 12.1</span> Exporter une région</h4><p>Écris dans un fichier <code>savanes.csv</code> les patients de la région des Savanes, relis ce fichier, et range dans <code>resultat</code> son nombre de lignes.</p></div><textarea class="code">write.csv(subset(patients, region == "Savanes"), "savanes.csv", row.names = FALSE)
+resultat <- </textarea><div class="indice" hidden>nrow(read.csv("savanes.csv")).</div></div>
+<div class="note"><strong>Bravo.</strong> Tu sais maintenant explorer une base, la transformer, la résumer, la représenter et en tirer des premiers tests. La suite naturelle est d'installer R et RStudio, puis de refaire ces chapitres sur une base qui t'intéresse.</div>
+</section>
+
+<section class="ch" id="references" data-titre="Références">
+<h2>Références</h2>
+<p>Barnier, Julien. <em>Introduction à R et au tidyverse</em>. Livre en ligne, juba.github.io/tidyverse.</p>
+<p>R Core Team. <em>R, a language and environment for statistical computing</em>. R Foundation for Statistical Computing, Vienne, r-project.org.</p>
+<p>webR, une version de R compilée pour le navigateur, docs.r-wasm.org.</p>
+</section>
+ </div>
+</main>
+
+<footer>Atelier R pour les données de santé · Apak Science · Données fictives, à usage pédagogique. Le moteur R de la page est webR, une version de R compilée pour le navigateur.</footer>
+</div>
+<a class="fleche" id="prec" href="#" aria-label="Chapitre précédent">‹</a><a class="fleche" id="suiv" href="#" aria-label="Chapitre suivant">›</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
+<script>const SORTIES = {"c0a": "[1] 5\n[1] 12\n[1] \"Bienvenue dans l'atelier\"", "c1a": "[1] 48\n[1] 5\n[1] 1024\n[1] 3\n[1] 2", "c1b": "[1] 22.7244\n[1] 22.7", "c1c": "[1] 3.14\n[1] 2\n[1] 2.718282\n[1] 8", "c1d": "[1] 22.7244", "c1e": "[1] 12346\n[1] 12345.7\n[1] 12300\n[1] 12345\n[1] 12346\n[1] 12300", "c1f": "[1] 12500\n[1] 12500", "c2a": "[1] 23 45 67 34 81 52\n[1] 24 46 68 35 82 53\n[1] 6\n[1] 50.33333\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]   0  25  50  75 100", "c2b": "[1] \"numeric\"\n[1] \"character\"\n[1] \"logical\"\n[1] Lomé    Kara    Savanes Kara   \nLevels: Kara Lomé Savanes\n[1] \"Kara\"    \"Lomé\"    \"Savanes\"", "c2c": "[1] 45\n[1] 23 67\n[1] 45 67 34 81 52\n[1] FALSE FALSE  TRUE FALSE  TRUE  TRUE\n[1] 67 81 52\n[1] 3\n[1] 0.5\n[1] FALSE  TRUE FALSE  TRUE FALSE  TRUE\n[1]  TRUE FALSE FALSE FALSE  TRUE FALSE", "c2d": "[1] NA\n[1] 13.2\n[1] FALSE  TRUE FALSE FALSE  TRUE\n[1] 2", "c2e": "Warning in eval(ei, envir) : NAs introduced by coercion\n[1] 2500 4000   NA   NA\nWarning in eval(ei, envir) : NAs introduced by coercion\n[1] 2500 4000   NA 1500\n[1] 1 3 2\n[1] 12  8 15", "c2f": "[1] 0 0 1 2 3 5 7\n[1] 7 5 3 2 1 0 0\n[1] 2 5\n[1] 7\n[1]  3  3  8  9  9 11 18\n[1] 0 7\nconsult\n0 1 2 3 5 7 \n2 1 1 1 1 1 ", "c2g": "[1] \"lomé\" \"lome\" \"lome\" \"kara\" \"kara\"\n\nkara lome lomé \n   2    2    1 \nnettoye\nkara lome \n   2    3 \n[1] \"Patient 1\" \"Patient 2\" \"Patient 3\"\n[1] \"ID_1\" \"ID_2\" \"ID_3\"\n[1] \"TGO\"\n[1] FALSE FALSE FALSE  TRUE  TRUE", "c2h": "$id\n[1] 104\n\n$diagnostics\n[1] \"paludisme\" \"anémie\"   \n\n$tension\n[1] 13.2  8.1\n\n[1] \"paludisme\" \"anémie\"   \n[1] 13.2\n[1] 3\n[1] \"id\"          \"diagnostics\" \"tension\"    ", "c2i": "[1] 18 28 38 48 58 68 78\n[1] 0.00 0.25 0.50 0.75 1.00\n[1] 1 2 3 4\n[1] \"Kara\" \"Kara\" \"Kara\"\n[1] \"F\" \"H\" \"F\" \"H\" \"F\" \"H\"\n[1] \"F\" \"F\" \"H\" \"H\"", "c3a": "  id  sexe age\n1  1 Femme  29\n2  2 Homme  61\n3  3 Femme  44\n4  4 Femme  70\n[1] 29 61 44 70\n[1] 51", "c3setup": "", "c3b": "[1] 500  11\n[1] 500\n [1] \"id\"            \"age\"           \"sexe\"          \"region\"       \n [5] \"milieu\"        \"assure\"        \"consultations\" \"depense\"      \n [9] \"imc\"           \"renonce\"       \"date_consult\" \n  id age  sexe   region milieu assure consultations depense  imc renonce\n1  1  30 Homme     Lomé Urbain    Non             7   18824 32.7       0\n2  2  45 Femme Maritime  Rural    Non             2    2369 22.5       1\n3  3  34 Femme     Lomé  Rural    Oui             2    6109 29.2       0\n4  4  65 Femme     Lomé  Rural    Non             3   30777 23.6       1\n5  5  38 Femme     Lomé Urbain    Non             1   10974 35.3       0\n6  6  39 Homme  Savanes Urbain    Oui             1   22336 19.4       0\n  date_consult\n1   2026-04-22\n2   2026-08-24\n3   2026-03-03\n4   2026-07-22\n5   2026-03-15\n6   2026-12-22\n     id age  sexe region milieu assure consultations depense  imc renonce\n498 498  76 Femme   Lomé  Rural    Non             4   16235   NA       0\n499 499  49 Femme   Lomé Urbain    Non             2    2817 20.5       0\n500 500  52 Femme   Lomé Urbain    Non             0       0 26.7       0\n    date_consult\n498   2026-06-22\n499   2026-07-12\n500   2026-11-04", "c3c": "'data.frame':\t500 obs. of  11 variables:\n $ id           : int  1 2 3 4 5 6 7 8 9 10 ...\n $ age          : num  30 45 34 65 38 39 70 44 83 79 ...\n $ sexe         : chr  \"Homme\" \"Femme\" \"Femme\" \"Femme\" ...\n $ region       : chr  \"Lomé\" \"Maritime\" \"Lomé\" \"Lomé\" ...\n $ milieu       : chr  \"Urbain\" \"Rural\" \"Rural\" \"Rural\" ...\n $ assure       : chr  \"Non\" \"Non\" \"Oui\" \"Non\" ...\n $ consultations: int  7 2 2 3 1 1 1 0 1 2 ...\n $ depense      : num  18824 2369 6109 30777 10974 ...\n $ imc          : num  32.7 22.5 29.2 23.6 35.3 19.4 30.8 24.7 NA 26.4 ...\n $ renonce      : int  0 1 0 1 0 0 1 0 0 0 ...\n $ date_consult : Date, format: \"2026-04-22\" \"2026-08-24\" ...\n       id             age            sexe              region         \n Min.   :  1.0   Min.   :18.00   Length:500         Length:500        \n 1st Qu.:125.8   1st Qu.:35.00   Class :character   Class :character  \n Median :250.5   Median :51.00   Mode  :character   Mode  :character  \n Mean   :250.5   Mean   :51.14                                        \n 3rd Qu.:375.2   3rd Qu.:67.00                                        \n Max.   :500.0   Max.   :85.00                                        \n                                                                      \n    milieu             assure          consultations      depense      \n Length:500         Length:500         Min.   :0.000   Min.   :     0  \n Class :character   Class :character   1st Qu.:1.000   1st Qu.:  3334  \n Mode  :character   Mode  :character   Median :2.000   Median :  8304  \n                                       Mean   :1.976   Mean   : 10386  \n                                       3rd Qu.:3.000   3rd Qu.: 14433  \n                                       Max.   :7.000   Max.   :108654  \n                                                                       \n      imc           renonce       date_consult       \n Min.   : 8.40   Min.   :0.000   Min.   :2026-01-02  \n 1st Qu.:21.20   1st Qu.:0.000   1st Qu.:2026-03-26  \n Median :24.10   Median :0.000   Median :2026-06-21  \n Mean   :24.09   Mean   :0.274   Mean   :2026-06-24  \n 3rd Qu.:26.90   3rd Qu.:1.000   3rd Qu.:2026-09-27  \n Max.   :38.00   Max.   :1.000   Max.   :2026-12-30  \n NA's   :15                                          ", "c3d": "\nCentrale     Kara     Lomé Maritime Plateaux  Savanes \n      59       55      151       99       92       44 \n[1] \"Urbain\" \"Rural\" \n[1] 18 85\n[1] 8303.5\n     25%      50%      75%      90% \n 3333.75  8303.50 14432.75 21868.10 ", "c3e": "  agegp     alcgp    tobgp ncases ncontrols\n1 25-34 0-39g/day 0-9g/day      0        40\n2 25-34 0-39g/day    10-19      0        10\n3 25-34 0-39g/day    20-29      0         6\n4 25-34 0-39g/day      30+      0         5\n5 25-34     40-79 0-9g/day      0        27\n6 25-34     40-79    10-19      0         7\n'data.frame':\t88 obs. of  5 variables:\n $ agegp    : Ord.factor w/ 6 levels \"25-34\"<\"35-44\"<..: 1 1 1 1 1 1 1 1 1 1 ...\n $ alcgp    : Ord.factor w/ 4 levels \"0-39g/day\"<\"40-79\"<..: 1 1 1 1 2 2 2 2 3 3 ...\n $ tobgp    : Ord.factor w/ 4 levels \"0-9g/day\"<\"10-19\"<..: 1 2 3 4 1 2 3 4 1 2 ...\n $ ncases   : num  0 0 0 0 0 0 0 0 0 0 ...\n $ ncontrols: num  40 10 6 5 27 7 4 7 2 1 ...\n[1] 200\n[1] 775\n\n25-34 35-44 45-54 55-64 65-74   75+ \n   15    15    16    16    15    11 ", "c3f": "[1] 34\n  id age  sexe region milieu assure consultations depense  imc renonce\n3  3  34 Femme   Lomé  Rural    Oui             2    6109 29.2       0\n  date_consult\n3   2026-03-03\n[1] 30 45 34 65\n[1] 30 45 34 65\n[1] \"data.frame\"\n[1] \"numeric\"", "c3g": "           id           age          sexe        region        milieu \n            0             0             0             0             0 \n       assure consultations       depense           imc       renonce \n            0             0             0            15             0 \n date_consult \n            0 \n[1] 485\n[1] 97\n           id           age          sexe        region        milieu \n    \"integer\"     \"numeric\"   \"character\"   \"character\"   \"character\" \n       assure consultations       depense           imc       renonce \n  \"character\"     \"integer\"     \"numeric\"     \"numeric\"     \"integer\" \n date_consult \n       \"Date\" ", "c3h": "  id age\n1  1  34\n2  2  51\n3  3  28\n4  4  66\n  id age assure\n1  1  34    Oui\n2  2  51    Non\n3  3  28    Non\n4  4  66    Oui\n[1] 4 3", "c4a": "  id age  sexe   region milieu assure consultations depense  imc renonce\n1  1  30 Homme     Lomé Urbain    Non             7   18824 32.7       0\n2  2  45 Femme Maritime  Rural    Non             2    2369 22.5       1\n3  3  34 Femme     Lomé  Rural    Oui             2    6109 29.2       0\n  date_consult\n1   2026-04-22\n2   2026-08-24\n3   2026-03-03\n  age   region\n1  30     Lomé\n2  45 Maritime\n3  34     Lomé\n  id depense\n1  1   18824\n2  2    2369\n3  3    6109\n4  4   30777\n5  5   10974\n6  6   22336", "c4b": "[1] 145\n[1] 31\n\n   Kara Savanes \n     55      44 ", "c4c": "   id age   region depense\n3   3  34     Lomé    6109\n11 11  70 Maritime   27172\n12 12  57 Centrale   12269\n21 21  23 Plateaux   34514\n23 23  38     Lomé    5613\n37 37  53     Lomé   12700\n[1] 76", "c4d": "     id   region depense\n374 374 Plateaux  108654\n335 335     Lomé   54723\n164 164 Maritime   51050\n438 438 Plateaux   44752\n311 311     Lomé   44098\n      region age\n487 Centrale  18\n376 Centrale  21\n267 Centrale  25\n13  Centrale  27\n194 Centrale  29\n427 Centrale  29", "c4e": "[1] \"id\"      \"age\"     \"sexe\"    \"depense\"\n[1] \"id\"           \"age\"          \"sexe\"         \"depense_fcfa\"\n[1] \"id\"           \"age\"          \"depense_fcfa\"", "c4f": "[1] FALSE FALSE  TRUE FALSE FALSE FALSE\n[1] FALSE FALSE  TRUE FALSE FALSE  TRUE\n  id age\n2  2  45\n3  2  45\n5  4  61\n6  4  16\n  id age\n1  1  30\n2  2  45\n4  3  52\n5  4  61\n6  4  16", "c4g": "[1]  49 485 321 153  74\n     id age   region\n49   49  77     Lomé\n485 485  85     Lomé\n321 321  35 Plateaux\n153 153  49 Maritime\n74   74  38 Centrale", "c4h": "   id age  sexe   region\n9   9  83 Homme     Kara\n24 24  84 Homme  Savanes\n39 39  84 Homme Plateaux\n44 44  81 Homme  Savanes\n54 54  82 Homme Maritime\n61 61  83 Homme Maritime\n   id age  sexe region milieu assure consultations depense renonce\n9   9  83 Homme   Kara  Rural    Oui             1   35990       0\n10 10  79 Homme   Kara Urbain    Non             2   12525       0\n15 15  36 Homme   Kara Urbain    Non             1   13565       0", "c5a": "  depense consultations cout_consult\n1   18824             7     2689.143\n2    2369             2     1184.500\n3    6109             2     3054.500\n4   30777             3    10259.000\n5   10974             1    10974.000\n6   22336             1    22336.000", "c5b": "\n 60 ans et plus Moins de 60 ans \n            169             331 \n\n   0    1 <NA> \n 438   47   15 ", "c5c": "\n     18-39      40-59 60 et plus \n       162        169        169 \n\nMaigreur   Normal Surpoids  Obésité     <NA> \n      51      235      152       47       15 ", "c5d": "\n    Lomé Maritime Plateaux Centrale     Kara  Savanes \n     151       99       92       59       55       44 ", "c5e": "[1] 5299.6\n[1] 2166.667\n   sexe montant\n1 Homme    2500\n2 Femme      NA\n3 Femme    4000\n4 Homme       0\n5 Femme      NA", "c5f": "\n          Assuré            Autre Rural non assuré \n             146              155              199 ", "c5g": "          \n           Centre Nord Sud\n  Lomé          0    0 151\n  Maritime      0    0  99\n  Plateaux     92    0   0\n  Centrale     59    0   0\n  Kara          0   55   0\n  Savanes       0   44   0", "c5h": "   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  0.000   8.112   9.025   7.782   9.577  11.596 \n   moyenne ecart_type \n         0          1 ", "c5i": "  id age depense consultations depense_1000 age_10 gros_consommateur\n1  1  30   18824             7       18.824     30              TRUE\n2  2  45    2369             2        2.369     40             FALSE\n3  3  34    6109             2        6.109     30             FALSE\n4  4  65   30777             3       30.777     60             FALSE\n5  5  38   10974             1       10.974     30             FALSE\n6  6  39   22336             1       22.336     30             FALSE", "c6a": "\nNon Oui \n354 146 \n\n Non  Oui \n70.8 29.2 ", "c6b": "     \n        0   1\n  Non 237 117\n  Oui 126  20\n     \n         0    1\n  Non 66.9 33.1\n  Oui 86.3 13.7\n     \n        0   1 Sum\n  Non 237 117 354\n  Oui 126  20 146\n  Sum 363 137 500", "c6c": "     Lomé  Maritime  Plateaux  Centrale      Kara   Savanes \n 9795.391  9751.707 11734.663  9895.797  9941.655 12235.932 \n Rural Urbain \n 0.274  0.274 \n    region depense\n1     Lomé    7908\n2 Maritime    7899\n3 Plateaux    8595\n4 Centrale    9467\n5     Kara    7863\n6  Savanes   11394\n  assure milieu  depense consultations\n1    Non  Rural  9619.94      2.070352\n2    Oui  Rural  9810.41      1.820513\n3    Non Urbain 10708.63      1.909677\n4    Oui Urbain 12554.68      2.029412", "c6d": "[1] 500  23\n   id   region medecins_10000\n1 173 Centrale            0.6\n2 135 Centrale            0.6\n3 267 Centrale            0.6\n4  26 Centrale            0.6\n5  25 Centrale            0.6\n6 211 Centrale            0.6", "c6e": "    region depense.n depense.moyenne depense.ecart_type\n1     Lomé       151            9795               9518\n2 Maritime        99            9752               9037\n3 Plateaux        92           11735              14273\n4 Centrale        59            9896               7730\n5     Kara        55            9942               9406\n6  Savanes        44           12236               9503", "c6f": "              renonce   0   1\nmilieu assure                \nRural  Non            135  64\n       Oui             66  12\nUrbain Non            102  53\n       Oui             60   8\n        Non  Oui\nRural  32.2 15.4\nUrbain 34.2 11.8", "c6g": "$Non\n     25%      50%      75%      90% \n 3509.25  8226.00 14079.25 21164.60 \n\n$Oui\n     25%      50%      75%      90% \n 3258.50  8331.00 16600.25 23291.00 \n\n        25%  50%      75%     90%\nNon 3509.25 8226 14079.25 21164.6\nOui 3258.50 8331 16600.25 23291.0", "c6h": "  Non   Oui \n0.331 0.137 \n Non \n2.41 \n Non \n19.4 ", "c7g": "pdf \n  2 \n[1] TRUE\n[1] 23157", "c8a": "     \n         0    1\n  Non 66.9 33.1\n  Oui 86.3 13.7\n\n\tPearson's Chi-squared test with Yates' continuity correction\n\ndata:  tab\nX-squared = 18.5, df = 1, p-value = 1.699e-05\n", "c8b": "\n\tWelch Two Sample t-test\n\ndata:  depense by milieu\nt = -1.6918, df = 420.88, p-value = 0.09143\nalternative hypothesis: true difference in means between group Rural and group Urbain is not equal to 0\n95 percent confidence interval:\n -3454.6232   258.6681\nsample estimates:\n mean in group Rural mean in group Urbain \n            9673.574            11271.552 \n", "c8c": "\nCall:\nlm(formula = log(depense) ~ age + sexe + assure + milieu, data = subset(patients, \n    depense > 0))\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.3226 -0.5001  0.0881  0.5427  2.3680 \n\nCoefficients:\n               Estimate Std. Error t value Pr(>|t|)    \n(Intercept)   9.0277456  0.1352185  66.764   <2e-16 ***\nage          -0.0008108  0.0022013  -0.368   0.7128    \nsexeHomme    -0.0015861  0.0831218  -0.019   0.9848    \nassureOui     0.0863356  0.0915865   0.943   0.3464    \nmilieuUrbain  0.1795121  0.0836565   2.146   0.0325 *  \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 0.8567 on 423 degrees of freedom\nMultiple R-squared:  0.01364,\tAdjusted R-squared:  0.004311 \nF-statistic: 1.462 on 4 and 423 DF,  p-value: 0.2128\n\n              2.5 % 97.5 %\n(Intercept)   8.762  9.294\nage          -0.005  0.004\nsexeHomme    -0.165  0.162\nassureOui    -0.094  0.266\nmilieuUrbain  0.015  0.344", "c8d": "\nCall:\nglm(formula = renonce ~ assure + age + milieu, family = binomial, \n    data = patients)\n\nCoefficients:\n               Estimate Std. Error z value Pr(>|z|)    \n(Intercept)  -0.7437402  0.3175275  -2.342   0.0192 *  \nassureOui    -1.1347383  0.2660091  -4.266 1.99e-05 ***\nage           0.0005719  0.0054995   0.104   0.9172    \nmilieuUrbain  0.0192408  0.2058780   0.093   0.9255    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 587.20  on 499  degrees of freedom\nResidual deviance: 565.87  on 496  degrees of freedom\nAIC: 573.87\n\nNumber of Fisher Scoring iterations: 4\n\n               OR 2.5 % 97.5 %\n(Intercept)  0.48  0.26   0.89\nassureOui    0.32  0.19   0.54\nage          1.00  0.99   1.01\nmilieuUrbain 1.02  0.68   1.53", "c8e": "[1] 49.49171 52.79229\nattr(,\"conf.level\")\n[1] 0.95\n[1] 0.2357922 0.3157417\nattr(,\"conf.level\")\n[1] 0.95", "c8f": "[1] 0.2528573\n[1] 0.3810535\n\n\tPearson's product-moment correlation\n\ndata:  patients$age and patients$imc\nt = 0.65251, df = 483, p-value = 0.5144\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.05951751  0.11840189\nsample estimates:\n       cor \n0.02967726 \n", "c8g": "             Df Sum Sq Mean Sq F value Pr(>F)\nregion        5    115   23.07   1.107  0.356\nResiduals   479   9984   20.84               \n15 observations deleted due to missingness\n\n\tKruskal-Wallis rank sum test\n\ndata:  depense by region\nKruskal-Wallis chi-squared = 3.4597, df = 5, p-value = 0.6295\n", "c8h": "    1     2 \n0.328 0.136 ", "c8i": "(Intercept)         age    I(age^2)   sexeHomme \n    24.0823     -0.0089      0.0002      0.0001 \n           (Intercept)              assureOui           milieuUrbain \n                 7.749                 -0.144                  0.138 \nassureOui:milieuUrbain \n                 0.098 ", "c8j": "\nCall:\nglm(formula = renonce ~ assure + age + milieu, family = binomial(link = \"probit\"), \n    data = patients)\n\nCoefficients:\n               Estimate Std. Error z value Pr(>|z|)    \n(Intercept)  -0.4636529  0.1893424  -2.449   0.0143 *  \nassureOui    -0.6553426  0.1470279  -4.457  8.3e-06 ***\nage           0.0004282  0.0032653   0.131   0.8957    \nmilieuUrbain  0.0071312  0.1226231   0.058   0.9536    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 587.20  on 499  degrees of freedom\nResidual deviance: 565.87  on 496  degrees of freedom\nAIC: 573.87\n\nNumber of Fisher Scoring iterations: 4\n\n              logit probit rapport\n(Intercept)  -0.744 -0.464   1.604\nassureOui    -1.135 -0.655   1.732\nage           0.001  0.000   1.336\nmilieuUrbain  0.019  0.007   2.698", "c8k": "         age assureOui\nlogit  1e-04   -0.1935\nprobit 1e-04   -0.1935", "c8l": "                coef et_classique et_robuste\n(Intercept)   0.3233       0.0612     0.0594\nassureOui    -0.1935       0.0432     0.0381\nage           0.0001       0.0010     0.0010\nmilieuUrbain  0.0037       0.0395     0.0395\n[1] 0.1317298 0.3362404", "c8m": "         age assure (Oui)\nMCO    1e-04      -0.1935\nlogit  1e-04      -0.1935\nprobit 1e-04      -0.1935\n AIC_logit AIC_probit \n  573.8742   573.8736 ", "c9a": "[1] 27.4\n[1] 33.8", "c9b": "         n    moyenne ecart_type    mediane \n     500.0       51.1       18.8       51.0 \n         n    moyenne ecart_type    mediane \n     485.0       24.1        4.6       24.1 ", "c9c": "             age consultations depense   imc\nn          500.0         500.0   500.0 485.0\nmoyenne     51.1           2.0 10386.3  24.1\necart_type  18.8           1.4 10276.1   4.6\nmediane     51.0           2.0  8303.5  24.1", "c9d": "Lomé - 151 patients, renoncement 30.5 %\nMaritime - 99 patients, renoncement 28.3 %\nPlateaux - 92 patients, renoncement 26.1 %\nCentrale - 59 patients, renoncement 33.9 %\nKara - 55 patients, renoncement 10.9 %\nSavanes - 44 patients, renoncement 29.5 %", "c9e": "[1] \"obésité\"\n[1] \"inconnu\"", "c9f": "[1] 55\nList of 4\n $ region      : chr \"Kara\"\n $ effectif    : int 55\n $ age_moyen   : num 55.3\n $ taux_renonce: num 0.109", "c9g": "    region effectif age_moyen taux_renonce\n1     Lomé      151      50.4        0.305\n2 Maritime       99      50.5        0.283\n3 Plateaux       92      51.6        0.261\n4 Centrale       59      50.2        0.339\n5     Kara       55      55.3        0.109\n6  Savanes       44      50.2        0.295", "c9h": "[1] 10\n[1] 21589", "c9i": "[1] 5\nProblème avec abc - non-numeric argument to mathematical function \n[1] NA\n[1] 7", "c10a": "[1] \"Date\"\nTime difference of 7 days\n[1] 7\n[1] \"2026-04-13\"\n[1] 20526", "c10b": "[1] \"1958-11-05\" \"1990-02-23\" \"2001-07-30\"\n[1] \"2026-03-14\"\n[1] NA", "c10c": "[1] \"2026-04-22\" \"2026-08-24\" \"2026-03-03\" \"2026-07-22\" \"2026-03-15\"\n[6] \"2026-12-22\"\n\n T1  T2  T3  T4 \n134 124 122 120 \n[1] \"27/12/2026\"\n[1] \"361\"", "c10e": "[1] 68 36 25\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n   1.00   94.75  192.50  189.37  279.25  363.00 \nTime difference of 11.28571 weeks\n[1] \"2027-01-15\" \"2027-02-15\" \"2027-03-15\" \"2027-04-15\" \"2027-05-15\"\n[6] \"2027-06-15\"", "c10f": "\n   Lundi    Mardi Mercredi    Jeudi Vendredi   Samedi Dimanche \n      71       67       67       67       69       87       72 ", "c10g": "Time difference of 143 mins\nTime difference of 2.383333 hours\n[1] \"08:42\"", "c10h": "\n2025-12-29 2026-01-05 2026-01-12 2026-01-19 2026-01-26 2026-02-02 \n         8         12          5         19         11         11 \n[1] 53\n\n2026-01-01 2026-02-01 2026-03-01 2026-04-01 2026-05-01 2026-06-01 2026-07-01 \n        54         42         38         56         40         28         41 \n2026-08-01 2026-09-01 2026-10-01 2026-11-01 2026-12-01 \n        47         34         40         44         36 ", "c11a": "[1] \"51.1 (18.8)\"\n          Non           Oui \n\"51.4 (18.4)\" \"50.5 (19.8)\" \n[1] \"8304 [3334 ; 14433]\"", "c11b": "        \n         Non          Oui        \n  Rural  \"199 (56.2)\" \"78 (53.4)\"\n  Urbain \"155 (43.8)\" \"68 (46.6)\"", "c11c": "  variable                   Non         Oui         p    \n1 age moy. (é.-t.)           51.4 (18.4) 50.5 (19.8) 0.646\n2 sexe n (%)                                         0.793\n3   Femme                    178 (50.3)  76 (52.1)        \n4   Homme                    176 (49.7)  70 (47.9)        \n5 milieu n (%)                                       0.637\n6   Rural                    199 (56.2)  78 (53.4)        \n7   Urbain                   155 (43.8)  68 (46.6)        \n8 consultations moy. (é.-t.) 2.0 (1.5)   1.9 (1.3)   0.536\n9 imc moy. (é.-t.)           24.0 (4.6)  24.4 (4.4)  0.280", "c11d": "[1] \"\\\"variable\\\";\\\"Non\\\";\\\"Oui\\\";\\\"p\\\"\"                            \n[2] \"\\\"age moy. (é.-t.)\\\";\\\"51.4 (18.4)\\\";\\\"50.5 (19.8)\\\";\\\"0.646\\\"\"\n[3] \"\\\"sexe n (%)\\\";\\\"\\\";\\\"\\\";\\\"0.793\\\"\"                            \n[4] \"\\\"  Femme\\\";\\\"178 (50.3)\\\";\\\"76 (52.1)\\\";\\\"\\\"\"                 ", "c11e": "[1] \"51.1 (18.8)\"\n[1] \"8304 [3334 ; 14433]\"", "c11f": "        Non                   Oui                   Ensemble             \nage     \"51.4 (18.4)\"         \"50.5 (19.8)\"         \"51.1 (18.8)\"        \nimc     \"24.0 (4.6)\"          \"24.4 (4.4)\"          \"24.1 (4.6)\"         \ndepense \"8226 [3509 ; 14079]\" \"8331 [3258 ; 16600]\" \"8304 [3334 ; 14433]\"", "c11g": "[1] \"0.234\"  \"0.041\"  \"<0.001\" \"<0.001\"\n[1] \"< 0.001\"", "c12a": "[1] TRUE\n[1] 500  10\n'data.frame':\t500 obs. of  10 variables:\n $ id           : int  1 2 3 4 5 6 7 8 9 10 ...\n $ age          : int  30 45 34 65 38 39 70 44 83 79 ...\n $ sexe         : chr  \"Homme\" \"Femme\" \"Femme\" \"Femme\" ...\n $ region       : chr  \"Lomé\" \"Maritime\" \"Lomé\" \"Lomé\" ...\n $ milieu       : chr  \"Urbain\" \"Rural\" \"Rural\" \"Rural\" ...\n $ assure       : chr  \"Non\" \"Non\" \"Oui\" \"Non\" ...\n $ consultations: int  7 2 2 3 1 1 1 0 1 2 ...\n $ depense      : int  18824 2369 6109 30777 10974 22336 3466 0 35990 12525 ...\n $ imc          : num  32.7 22.5 29.2 23.6 35.3 19.4 30.8 24.7 NA 26.4 ...\n $ renonce      : int  0 1 0 1 0 0 1 0 0 0 ...", "c12b": "[1] \"Enquête ménages, extraction du 12/03/2026\"\n[2] \"Source fictive\"                           \n[3] \"id;age;region;depense\"                    \n[4] \"1;34;Kara;12500\"                          \n[5] \"2;NSP;Lomé;-99\"                           \n[6] \"3;58;Savanes;4000\"                        \n  id age  region depense\n1  1  34    Kara   12500\n2  2  NA    Lomé      NA\n3  3  58 Savanes    4000\n'data.frame':\t3 obs. of  4 variables:\n $ id     : int  1 2 3\n $ age    : int  34 NA 58\n $ region : chr  \"Kara\" \"Lomé\" \"Savanes\"\n $ depense: int  12500 NA 4000", "c12c": "[1] TRUE\n[1] \"Date\"\n[1] \"Lomé\"     \"Maritime\" \"Plateaux\" \"Centrale\" \"Kara\"     \"Savanes\" ", "c12d": "  id  region depense\n1  1    Kara    3500\n2  2 Savanes       0", "c12e": "[1] \"R version 4.5.1 (2025-06-13)\"\n[1] 72 71 91\n[1] 72 71 91"};</script>
+<script src="app.js"></script>
+</body>
+</html>
